@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>내 AI 비서 만드는 3단계 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>자는 동안 일하는 <em>내 AI 비서</em> 만들기</h1>
+  <p class="pin">📌 일 정하기 → 역할 주기 → 자동 실행, 3단계예요.</p>
+  <p class="intro">챗GPT나 클로드로 매일 한 가지 일을 맡기는 AI 비서를 만드는 순서를 정리했어요.</p>
+  <div class="meta"><span>2026-12-20 기준</span><span>챗GPT·클로드</span><span>약 15분</span><span>무료로 시작</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 챗GPT나 클로드, 둘 중 쓰는 걸로 하면 돼요.</li><li><b>무엇을:</b> 매일 반복되는 일 하나를 AI 비서에게 맡겨요.</li><li><b>처음이면:</b> 거창한 일 말고 “매일 아침 요약” 하나로 시작해요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT·클로드에 붙여 넣기</span>너는 내 비서야. 매일 아침, 내가 관심 있는 [분야] 뉴스 5개를 한 줄씩 요약하고, 오늘 할 일에 도움이 될 만한 것 하나를 골라 이유와 함께 알려 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>시간</th></tr><tr><td>1</td><td>맡길 일 하나 정하기</td><td>3분</td></tr><tr><td>2</td><td>역할 주는 지시문 쓰기</td><td>5분</td></tr><tr><td>3</td><td>매일 자동으로 돌리기</td><td>5분</td></tr></table><h2>1️⃣ 맡길 일 하나 정하기</h2><p>비서는 일이 분명할수록 잘해요. 매일 반복되고, 결과를 내가 확인하기 쉬운 일부터 골라요.</p><table><tr><th>맡기기 좋은 일</th><th>예시</th></tr><tr><td>아침 요약</td><td>관심 분야 뉴스 5개 요약</td></tr><tr><td>메일 초안</td><td>받은 문의에 답장 초안 쓰기</td></tr><tr><td>할 일 정리</td><td>메모를 오늘 할 일 목록으로</td></tr></table><h2>2️⃣ 역할 주는 지시문 쓰기</h2><div class="step"><div class="no">1</div><div class="bd"><p>지시문에는 <b>역할 · 할 일 · 형식</b> 세 가지를 꼭 넣어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">지시문 틀 (빈칸만 바꾸기)</span>너는 내 비서야. 매일 [할 일]을 해 줘. 결과는 [형식: 예) 5줄 요약, 표, 체크리스트]으로 정리하고, 확실하지 않은 내용은 [확인 필요]라고 표시해 줘.</div><div class="step"><div class="no">2</div><div class="bd"><p>한 번 돌려 보고 마음에 안 드는 점을 그대로 말해요. 예) “더 짧게”, “숫자 먼저”.</p></div></div><h2>3️⃣ 매일 자동으로 돌리기</h2><div class="step"><div class="no">1</div><div class="bd"><p><b>챗GPT:</b> 지시문 끝에 “매일 아침 8시에 해 줘”라고 쓰면 <b>작업(예약)</b>으로 저장돼요. 요금제·지역에 따라 안 보일 수 있어요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p><b>클로드:</b> <b>프로젝트</b>를 만들고 지시문을 저장해 두면, 그 프로젝트에서 새 대화를 열 때마다 비서 역할로 시작해요.</p></div></div><details><summary>예약 기능이 안 보여요</summary><p>요금제나 앱 버전에 따라 없을 수 있어요. 그럴 땐 지시문을 메모장에 저장해 두고 아침마다 붙여 넣기만 해도 충분해요.</p></details><h2>💡 릴스 속 실험 요약</h2><p>약 100달러로 시작 → 보고서 판매는 실패 → 틱톡 영상이 조회 100만 → AI 비서 구독으로 10달 누적 매출 약 4억 3천. <b>순이익이 아니고</b>, 4월 정점 뒤로는 줄었다고 해요. 같은 결과를 보장하는 방법은 아니에요.</p><h2>🎉 여기까지 하면</h2><p>매일 한 가지 일을 알아서 해 주는 AI 비서가 생겼어요. 익숙해지면 맡길 일을 하나씩 늘려 보세요.</p><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>메일 보내기·결제처럼 되돌리기 어려운 일은 AI가 초안만 쓰게 하고, 보내기는 직접 하세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

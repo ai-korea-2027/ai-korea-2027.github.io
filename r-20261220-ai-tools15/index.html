@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>일별 AI 도구 15개, 나쁨·좋음·최고 표 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>AI 도구 15개, <em>나쁨·좋음·최고</em></h1>
+  <p class="pin">📌 일마다 뭘 쓰면 되는지 한 장 표로 골라요.</p>
+  <p class="intro">글쓰기·리서치·콘텐츠·코딩·웹, 다섯 가지 일마다 어떤 AI를 쓰면 좋은지 정리했어요.</p>
+  <div class="meta"><span>2026-12-20 기준</span><span>AI 도구 15개</span><span>약 5분</span><span>대부분 무료로 시작</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>무엇을:</b> 일 종류마다 어떤 AI를 쓰면 좋은지 한 장으로 골라요.</li><li><b>기준:</b> 나쁨·좋음·최고는 릴스 원본 크리에이터의 추천이에요. 정답은 아니에요.</li><li><b>처음이면:</b> 글쓰기는 클로드, 리서치는 퍼플렉시티부터 써 보세요.</li></ol></div></div><h2>📋 일별 AI 도구 한 장 표</h2><table><tr><th>일</th><th>나쁨</th><th>좋음</th><th>최고</th></tr><tr><td>✍️ 글쓰기</td><td>그록</td><td>챗GPT</td><td>클로드</td></tr><tr><td>🔎 리서치</td><td>위키백과</td><td>제미나이</td><td>퍼플렉시티</td></tr><tr><td>🎨 콘텐츠</td><td>캔바</td><td>클로드</td><td>파피 AI</td></tr><tr><td>💻 코딩</td><td>그냥 터미널</td><td>클로드 코드</td><td>코덱스</td></tr><tr><td>🌐 웹·앱</td><td>워드프레스</td><td>쇼피파이</td><td>러버블</td></tr></table><h2>1️⃣ 글쓰기: 클로드</h2><p>문장이 자연스럽고 말투를 잘 맞춰요. 메일, 보고서, 자기소개서 초안에 좋아요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드에 붙여 넣기</span>아래 초안을 [읽는 사람]이 읽기 편하게 다듬어 줘. 뜻은 바꾸지 말고, 고친 이유를 한 줄씩 달아 줘.
+초안: [붙여넣기]</div><h2>2️⃣ 리서치: 퍼플렉시티</h2><p>답마다 출처 링크를 달아 줘서 확인이 쉬워요. 링크는 꼭 눌러서 숫자를 직접 확인해요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">퍼플렉시티에 붙여 넣기</span>[주제]에 대해 최근 1년 자료만 찾아서 핵심 5가지로 정리해 줘. 문장마다 출처를 달아 줘.</div><h2>3️⃣ 콘텐츠: 파피 AI</h2><p>영상·글·자료를 한 화면에 모아 두고 콘텐츠 아이디어와 대본을 뽑는 도구예요(getpoppy.ai, 영어 서비스).</p><h2>4️⃣ 코딩: 코덱스 · 클로드 코드</h2><p>둘 다 코드를 직접 읽고 고치는 AI예요. 코딩이 처음이면 “무엇을 만들고 싶은지”를 한국어로 자세히 쓰는 것부터 시작해요.</p><h2>5️⃣ 웹·앱: 러버블</h2><p>말로 설명하면 웹사이트·앱 화면을 만들어 줘요(lovable.dev).</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">러버블에 붙여 넣기</span>작은 [가게/모임] 소개 페이지를 만들어 줘. 맨 위에 한 줄 소개, 가운데 사진 3장, 맨 아래 연락처 버튼. 색은 밝은 베이지 톤으로.</div><details><summary>유료인가요?</summary><p>대부분 무료로 시작할 수 있고, 많이 쓰면 유료 요금제가 필요해요. 요금은 바뀌니 가입 전에 각 서비스 요금 페이지를 확인해요.</p></details><h2>🎉 여기까지 하면</h2><p>일마다 뭘 열어야 할지 고민이 줄어요. 표를 저장해 두고, 오늘은 글쓰기 하나만 클로드로 해 보세요.</p>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
