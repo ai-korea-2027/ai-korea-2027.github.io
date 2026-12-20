@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI 4명 단톡방 세팅과 역할 지시문 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>AI 넷에게 <em>@all 한 줄</em>로 일 나누기</h1>
+  <p class="pin">📌 역할표 + 지시문 4개 + @all 틀이면 끝나요.</p>
+  <p class="intro">AI 넷(클로드 코드·코덱스·피클·뮤즈)을 한 대화방에 모아 역할을 나누는 순서와, 그대로 붙여 넣는 지시문을 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-21 기준</span><span>AI 앱 계정</span><span>약 20분</span><span>연동은 서비스마다 달라요</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 여러 사람이 쓰는 대화방(예: 슬랙 채널) 하나에 AI를 모으거나, 그게 안 되면 각 AI 앱에 같은 지시문을 붙여 넣어요.</li><li><b>핵심:</b> AI마다 <b>역할 하나</b>만 맡기는 거예요. 겹치면 서로 같은 일을 해요.</li><li><b>처음이면:</b> 넷 다 말고 둘(만드는 AI + 검사하는 AI)부터 해 보세요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">대화방(또는 각 AI 앱)에 그대로 붙여 넣기</span>@all 이번 주 목표: [만들 것 한 줄, 예: 동네 카페 예약 사이트]
+- 클로드 코드: 만들고 고치기. 끝나면 바뀐 점을 세 줄로 보고
+- 코덱스: 클로드가 만든 걸 검사. 버그는 번호 붙여서 목록으로
+- 피클: 일정·마감·서류 정리. 오늘 할 일과 마감일 표로
+- 뮤즈: 완성되면 알릴 홍보 전략. 인스타 게시물 3개 아이디어
+모두: 내가 정할 게 있으면 질문은 한 번에 모아서 해 줘.</div><h2>📋 한 장 요약</h2><table><tr><th>AI</th><th>맡는 일</th><th>이럴 때</th></tr><tr><td>클로드 코드</td><td>개발·수정</td><td>사이트·자동화를 실제로 만들 때</td></tr><tr><td>코덱스</td><td>검증</td><td>만든 걸 다른 눈으로 검사할 때</td></tr><tr><td>피클</td><td>일정·행정</td><td>마감, 예약, 서류 정리</td></tr><tr><td>뮤즈</td><td>전략·홍보</td><td>완성 뒤 어떻게 알릴지</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1) 역할표 정하기 → 2) 대화방 만들기 → 3) 역할 지시문 넣기 → 4) @all 한 줄 보내기 → 5) 결과만 확인.</p></div></div><h2>1️⃣ 역할표: 누가 뭘 하는지 먼저</h2><p>AI 넷에게 같은 말을 하면 넷이 같은 답을 해요. 그래서 원본 영상처럼 <b>전략·개발·검증·행정</b>으로 나눠 두는 게 핵심이에요.</p><div class="step"><div class="no">1</div><div class="bd"><p>위 표를 그대로 쓰거나, 내 일에 맞게 이름만 바꿔요. (예: 쇼핑몰이면 개발 대신 <b>상세페이지</b>)</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>한 AI에 역할은 하나만. 애매하면 “이건 누구 일?”을 표에 한 줄 더 적어 둬요.</p></div></div><h2>2️⃣ 대화방 하나에 모으기</h2><p>원본은 AI들을 한 대화방(스레드형)에 모아 두고 <b>@all</b> 한 번으로 일을 나눠요.</p><div class="step"><div class="no">1</div><div class="bd"><p>슬랙 같은 팀 대화방에 새 채널을 만들어요. (예: <b>#ai-팀</b>)</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>채널의 <b>앱 추가</b>에서 쓰는 AI 이름을 검색해요. <b>공식 연동이 있는 AI만</b> 채널에 넣을 수 있어요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>연동이 없는 AI는 억지로 넣지 말고, 그 AI 앱을 따로 열어 두고 <b>같은 지시문을 복사해 붙여 넣어요</b>. 결과만 채널에 붙여 두면 한눈에 보여요.</p></div></div><details><summary>어떤 AI가 대화방에 들어가요?</summary><p>연동 여부는 서비스마다, 시기마다 달라요. 대화방 앱의 앱 목록에서 이름을 검색해 나오면 넣을 수 있는 거예요. 안 나오면 3번 방법(붙여 넣기)으로 하면 돼요.</p></details><h2>3️⃣ 역할 지시문: 각자에게 한 번만</h2><p>처음에 한 번 넣어 두면, 그다음부턴 @all 한 줄만 보내면 돼요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에게</span>너는 우리 팀 개발 담당이야. 내가 @all로 목표를 주면 실제로 만들고 고쳐. 끝나면 '무엇을 바꿨는지'를 코드 모르는 사람도 알게 세 줄로 보고해. 결정이 필요하면 질문은 한 번에 모아서 해.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">코덱스에게</span>너는 우리 팀 검사 담당이야. 개발 담당이 만든 걸 사용자 입장에서 검사해. 버그는 번호, 재현 방법, 심각도(상·중·하)로 목록을 만들어. 고치지는 말고 찾기만 해.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">피클에게</span>너는 우리 팀 일정·행정 담당이야. @all 목표가 오면 오늘 할 일, 마감일, 필요한 서류를 표로 정리해. 마감 하루 전엔 미리 알려 줘.</div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">뮤즈에게</span>너는 우리 팀 전략·홍보 담당이야. @all 목표가 오면 누구에게 어떻게 알릴지 전략을 세우고, 완성되면 인스타 게시물 아이디어 3개를 제목·첫 줄·사진 구도로 줘.</div><h2>4️⃣ @all 한 줄 보내기</h2><div class="step"><div class="no">1</div><div class="bd"><p>목표를 <b>한 줄</b>로 써요. 길게 쓰면 각자 해석이 달라져요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>맨 앞에 <b>@all</b>을 붙여 보내요. (대화방이 아니면 같은 문장을 네 앱에 붙여 넣기)</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>답이 오면 <b>개발 → 검사 → 수정</b> 순서로 한 번 더 돌려요. 검사 목록을 개발 담당에게 그대로 넘기면 돼요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">검사 결과를 개발 담당에게 넘길 때</span>검사 담당이 찾은 버그 목록이야. 심각도 '상'부터 고치고, 고친 번호만 알려 줘.
+[버그 목록 붙여 넣기]</div><h2>5️⃣ 나는 방향과 결과만</h2><table><tr><th>내가 할 일</th><th>하지 않아도 되는 일</th></tr><tr><td>목표 한 줄 정하기</td><td>AI마다 따로 설명하기</td></tr><tr><td>결과 확인·결정</td><td>작업 하나하나 지켜보기</td></tr></table><details><summary>안 될 때</summary><p><b>AI끼리 같은 일을 해요</b> → 역할 지시문에 “이건 네 일이 아님”을 한 줄 더 적어요.<br><b>답이 너무 길어요</b> → “세 줄로만 보고”를 지시문에 넣어요.<br><b>질문이 계속 와요</b> → “질문은 한 번에 모아서”를 넣어요.</p></details><h2>🎉 여기까지 하면</h2><p>AI 넷이 각자 맡은 일을 하고, 나는 한 줄로 지시하고 결과만 보는 팀이 생긴 거예요. 다음엔 역할을 내 일에 맞게 하나씩 바꿔 보세요.</p>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
