@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>오픈 울트론 설치 가이드 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>매달 0원, 말로 부리는 <em>AI 비서</em></h1>
+  <p class="pin">📌 📌 "울트론!" 하고 부르면 내 PC에서 바로 대답해요.</p>
+  <p class="intro">엔비디아 키 받기부터 클로드 코드로 설치하기, 불러서 시키는 말까지 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-24 기준</span><span>무료 · 카드 등록 없음</span><span>20~30분</span><span>윈도 10/11 · 영어 기준</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 내 컴퓨터(윈도 10/11)에서 돌아가요. 바탕화면 구슬과 PC 조작은 윈도 기준이에요.</li><li><b>주의:</b> 부르는 말과 대답은 <b>아직 영어 기준</b>이에요. 설치는 클로드 코드가 해 줘요.</li><li><b>처음이면:</b> 엔비디아 개발자 키부터 받아 두면 설치가 한 번에 끝나요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 그대로 붙여 넣기</span>깃허브에서 Open Ultron(오픈 울트론) 음성 비서 저장소를 찾아 주소와 별 수, 필요한 것(운영체제, 키)을 먼저 정리해 줘. 아직 설치하지는 마.</div><h2>📋 한 장 요약</h2><table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th></tr><tr><td>1</td><td>엔비디아 개발자 키 받기 (카드 등록 없음)</td><td>5분</td></tr><tr><td>2</td><td>클로드 코드에 설치 맡기기</td><td>10~20분</td></tr><tr><td>3</td><td>"Ultron" 하고 불러서 시험</td><td>1분</td></tr><tr><td>4</td><td>앱 열기·메일·일정 시켜 보기</td><td>바로</td></tr></table><h2>1️⃣ 엔비디아 개발자 키 받기: 넣을 건 이거 하나</h2><p>오픈 울트론은 엔비디아의 무료 모델 창구를 써요. 키 하나만 있으면 되고 <b>카드 등록은 필요 없어요.</b></p><div class="step"><div class="no">1</div><div class="bd"><p>브라우저에서 <b>build.nvidia.com</b> 에 들어가 엔비디아 계정으로 가입·로그인해요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>모델 페이지의 <b>Get API Key</b>(API 키 받기)를 눌러 키를 만들어요. nvapi- 로 시작하는 글자예요.</p></div></div><div class="step"><div class="no">3</div><div class="bd"><p>키는 메모장에 잠깐 붙여 두세요. <b>다른 사람에게 보여 주지 마세요.</b></p></div></div><h2>2️⃣ 클로드 코드로 설치: 코딩 몰라도 돼요</h2><p>설치 안내를 클로드 코드에 붙여 넣고 "깔아 줘"라고만 하면 돼요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>깃허브의 Open Ultron 저장소 README를 읽고 내 윈도 컴퓨터에 설치해 줘. 엔비디아 API 키를 물어보면 내가 직접 입력할게. 설치가 끝나면 실행 방법과 부르는 말을 알려 줘.</div><div class="callout tip"><div class="ic">💡</div><div class="bd"><p>키를 입력하라는 창이 나오면 <b>직접</b> 붙여 넣으세요. 채팅창에 키를 그대로 적지 않는 게 안전해요.</p></div></div><details><summary>안 될 때</summary><p><b>마이크가 반응이 없어요</b> → 윈도 설정 → 개인 정보 → 마이크에서 앱 권한을 켜요.<br><b>설치 중 오류</b> → 오류 문장을 그대로 클로드 코드에 붙여 넣고 "고쳐 줘" 하면 돼요.</p></details><h2>3️⃣ 불러서 시키기: 말만 하면 돼요</h2><p>"Ultron" 하고 부르면 1초도 안 돼서 말로 대답해요. 막히면 내 화면을 직접 보고 도와줘요.</p><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">이렇게 말해 보세요 (영어)</span>Ultron, open Chrome.
+Ultron, read my latest email.
+Ultron, what's on my schedule today?</div><div class="say bad">❌ 한국어로 길게 말하기 (아직 영어 기준이에요)</div><div class="say good">✅ 짧은 영어 문장으로 하나씩 시키기</div><h2>4️⃣ 인터넷이 끊겨도: 컴퓨터 안 모델로</h2><p>제일 놀라운 점은 <b>인터넷이 끊겨도 컴퓨터 안 모델로 계속 돌아간다</b>는 거예요. 매달 나가는 돈도 없어요.</p><div class="callout info"><div class="ic">💬</div><div class="bd"><p>컴퓨터 안 모델은 사양(그래픽카드·메모리)에 따라 속도가 달라요. 느리면 인터넷이 될 때는 엔비디아 창구를 쓰게 두세요.</p></div></div><h2>🎉 여기까지 하면</h2><p>매달 구독료 없이 <b>내 PC에서 말로 부리는 비서</b>가 생겼어요. 다음엔 아침마다 "오늘 일정"을 물어보는 습관부터 들여 보세요.</p><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>내용은 원본 릴스(12월 16일) 기준이에요. 오픈소스라 기능과 설치 방법이 바뀔 수 있어요. 메일·파일에 접근하는 프로그램이니 믿을 수 있는 저장소인지 확인하고 쓰세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

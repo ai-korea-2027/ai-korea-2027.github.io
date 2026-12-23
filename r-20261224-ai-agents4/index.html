@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>직장인 AI 에이전트 4개 비교표 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>질문 말고 일을 맡기는 <em>AI 에이전트 4개</em></h1>
+  <p class="pin">📌 📌 닷츠·뮤즈·듀엣·피클, 뭐가 다른지 한 장에.</p>
+  <p class="intro">4대장 비교표와 바로 맡기는 문장, 세팅 순서를 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-24 기준</span><span>앱마다 요금제 다름</span><span>에이전트당 5분</span><span>개인정보는 확인 후</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>무엇:</b> 질문에 답하는 AI가 아니라 <b>일을 맡기면 끝까지 해 오는</b> 에이전트 4개예요.</li><li><b>주의:</b> 앱마다 요금제와 지원 국가가 달라요. 개인정보·회사 자료는 맡기기 전에 꼭 확인하세요.</li><li><b>처음이면:</b> 생활 일은 뮤즈, 업무 보고서는 닷츠부터. 여러 개를 쓰게 되면 피클로 묶으세요.</li></ol></div></div><h2>⚡ 읽기 전에 바로 해 보기</h2><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">아무 에이전트에나 붙여 넣기</span>다음 주 월요일 회의용 보고서를 맡길게. 목표: 신제품 출시 일정 정리. 필요한 자료를 먼저 물어보고, 초안 → 검토 → 최종본 순서로 진행해 줘. 시작 전에 계획부터 보여 줘.</div><h2>📋 4대장 비교표</h2><table><tr><th>에이전트</th><th>잘하는 일</th><th>이럴 때</th></tr><tr><td>01 닷츠</td><td>목표만 던져 두면 자는 사이 보고서까지 써 둠</td><td>업무 보고서·자료 정리</td></tr><tr><td>02 뮤즈 (Meta Muse)</td><td>신청서, 저녁 예약, 집안일 체크를 말 한마디로</td><td>생활·개인 일</td></tr><tr><td>03 듀엣 (Claude Duet)</td><td>자료 조사·초안·검수를 팀으로 붙어 해치움</td><td>여러 단계가 있는 일</td></tr><tr><td>04 피클</td><td>셋을 한 방에 묶고 챗지피티·클로드·제미나이·그록을 내 계정 그대로</td><td>여러 AI를 한곳에서</td></tr></table><div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 조합:</b> 뮤즈(생활) + 닷츠(업무)로 시작 → 일이 커지면 듀엣 → 다 쓰게 되면 피클로 묶기.</p></div></div><h2>1️⃣ 닷츠: 자는 사이 보고서까지</h2><p>목표만 던져 두면 백그라운드에서 일하고, 아침에 결과를 보여 줘요.</p><div class="step"><div class="no">1</div><div class="bd"><p>닷츠 공식 사이트나 앱에서 가입해요. 이름이 비슷한 다른 앱이 있으니 <b>마스코트(파란 베레모 구름)</b>를 확인하세요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">닷츠에 맡기기</span>내일 아침 9시까지 보도자료 초안을 써 둬. 목표: 신제품 출시 알리기. 핵심 기능 3개, 출시 일정, 문의처를 넣고, 한 장으로.</div><h2>2️⃣ 뮤즈: 생활 일은 말 한마디로</h2><p>메타의 AI 에이전트 앱 <b>Meta Muse</b>예요. 귀찮은 신청서, 저녁 예약, 집안일 체크를 맡겨요.</p><div class="step"><div class="no">1</div><div class="bd"><p>앱스토어·플레이스토어에서 <b>Meta Muse</b>를 받아 로그인해요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">뮤즈에 말하기</span>이번 주 할 일 정리해 줘: 금요일 저녁 7시 2명 예약할 만한 곳 3개 추천, 주민센터 신청서 준비물, 주말 집안일 체크리스트.</div><h2>3️⃣ 듀엣: 혼자 말고 팀으로</h2><p>앤트로픽의 <b>Claude Duet</b>이에요. 자료 조사, 초안, 검수까지 팀처럼 나눠 해요.</p><div class="step"><div class="no">1</div><div class="bd"><p>앱스토어에서 <b>Claude Duet by Anthropic</b>을 확인하고 받아요. 판매자가 Anthropic인지 보세요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">듀엣에 맡기기</span>#출시준비 채널을 만들고, 자료 조사 → 초안 → 검수 순서로 진행해 줘. 단계마다 결과를 보여 주고 내가 OK하면 다음으로 넘어가.</div><h2>4️⃣ 피클: 넷이 하나 되는 곳</h2><p>따로따로 쓰면 귀찮죠. <b>피클</b>은 이 셋을 한 방에 묶고, 챗지피티부터 클로드·제미나이·그록까지 <b>내 계정 그대로</b> 골라 돌려요.</p><div class="step"><div class="no">1</div><div class="bd"><p>앱스토어에서 <b>피클: 나만의 AI 에이전트</b>(판매자 Pickle, Inc.)를 받아요.</p></div></div><div class="step"><div class="no">2</div><div class="bd"><p>설정에서 쓰고 있는 AI 계정을 연결해요. 연결한 AI만 골라서 돌릴 수 있어요.</p></div></div><div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">피클에 맡기기</span>같은 질문을 챗지피티와 클로드에 동시에 물어보고, 두 답의 차이를 표로 비교해 줘. 질문: 카페 신메뉴 이름 10개 추천.</div><details><summary>안 될 때</summary><p><b>앱이 검색이 안 돼요</b> → 국가·지역에 따라 아직 출시 전일 수 있어요. 공식 사이트 대기 명단을 확인하세요.<br><b>요금 안내가 떠요</b> → 무료로 쓸 수 있는 범위가 앱마다 달라요.</p></details><h2>🎉 여기까지 하면</h2><p>AI가 "질문 상대"에서 <b>내 손 대신 일하는 팀</b>이 됐어요. 이번 주에 하나씩, 실제 일 하나를 맡겨 보세요.</p><div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>내용은 원본 릴스(12월 21일) 기준이에요. 앱 기능·요금·출시 국가는 바뀔 수 있어요. AI KOREA는 각 회사의 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
