@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 7개 부서 스킬 42개 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드에 붙이는<br><em>7개 부서</em> 스킬 42개</h1>
+  <p class="pin">📌 직원 없이도 개발부터 법무까지, 한 팀씩 붙이면 돼요.</p>
+  <p class="intro">팀별 스킬 6개, 설치 명령, 바로 시키는 문장을 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-25 기준</span><span>스킬 무료</span><span>클로드 코드 필요</span><span>한 팀 10분</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> <b>클로드 코드</b>(컴퓨터에서 쓰는 클로드)에서 써요. 스킬은 무료지만 클로드 코드는 유료 요금제나 사용료가 필요해요.</li><li><b>주의:</b> 42개를 한 번에 다 넣지 마세요. 느려지고 엉뚱한 스킬이 켜질 수 있어요.</li><li><b>처음이면:</b> 지금 제일 귀찮은 일 하나를 고르고, <b>그 팀만</b> 먼저 붙이세요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<p>어느 팀부터 붙일지 모르겠으면 클로드에게 먼저 물어보세요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드에 붙여 넣기</span>나는 [하는 일]을 혼자 해. 매주 시간이 제일 많이 드는 일은 [일 1], [일 2]야. 개발·디자인·마케팅·콘텐츠·운영·재무·법무 중에 어느 팀을 먼저 붙이면 좋을지 하나만 고르고 이유를 말해 줘.</div>
+<h2>📋 한 장 요약: 7개 팀, 42개 스킬</h2>
+<table><tr><th>팀</th><th>스킬 6개</th></tr><tr><td>1️⃣ 개발팀</td><td>Superpowers, verification-before-completion, systematic-debugging, Context7, skill-creator, mcp-builder</td></tr><tr><td>2️⃣ 디자인팀</td><td>ui-ux-pro-max, taste-skill, frontend-design, web-artifacts-builder, canvas-design, algorithmic-art</td></tr><tr><td>3️⃣ 마케팅팀</td><td>claude-seo, claude-ads, cro, marketing-psychology, programmatic-seo, ai-seo</td></tr><tr><td>4️⃣ 콘텐츠팀</td><td>claude-blog, social, content-strategy, video, pillar-content, email-sequence</td></tr><tr><td>5️⃣ 운영팀</td><td>sop-builder, incident-postmortem, business-case, launch-runbook, internal-comms, xlsx</td></tr><tr><td>6️⃣ 재무팀</td><td>dcf-model, 3-statements, lbo-model, comps-analysis, pitch-deck, finance_skills</td></tr><tr><td>7️⃣ 법무팀</td><td>contract-review, ai-legal-claude, legal-risks, compliance, docx, sql-queries</td></tr></table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>붙이는 순서:</b> ① 한 팀 설치 → ② 일주일 써 보기 → ③ 안 쓰는 건 <code>/plugin</code> 메뉴에서 끄기 → ④ 다음 팀. 추천은 <b>운영 → 콘텐츠 → 디자인</b> 순이에요.</p></div></div>
+<h2>🔧 명령은 어디에 넣나요?</h2>
+<p><code>/plugin</code>으로 시작하는 줄은 <b>클로드 코드 안에</b>, <code>claude</code>나 <code>npx</code>로 시작하는 줄은 <b>터미널</b>(윈도우는 PowerShell)에 한 줄씩 붙여 넣어요. 설치한 뒤에는 클로드 코드를 껐다 켜세요. <code>/plugin</code>을 눌러 목록에 이름이 보이면 성공이에요.</p>
+<h2>1️⃣ 개발팀: 코드 짜기 전에 설계부터</h2>
+<p>바로 코드부터 짜면 나중에 다 갈아엎게 돼요. 이 팀은 계획과 확인을 먼저 해요.</p>
+<table><tr><th>스킬</th><th>하는 일</th></tr><tr><td><b>Superpowers</b></td><td>설계와 계획을 먼저 세우고 개발</td></tr><tr><td><b>verification-before-completion</b></td><td>끝났다고 말하기 전에 실제로 확인</td></tr><tr><td><b>systematic-debugging</b></td><td>버그의 진짜 원인부터 찾기</td></tr><tr><td><b>Context7</b></td><td>최신 공식 문서를 불러와 틀린 코드 줄이기</td></tr><tr><td><b>skill-creator</b></td><td>반복하는 일을 새 스킬로 만들기</td></tr><tr><td><b>mcp-builder</b></td><td>외부 서비스와 클로드 잇는 서버 만들기</td></tr></table>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (앞의 3개가 한 번에 들어와요)</span>/plugin install superpowers@claude-plugins-official</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (Context7)</span>npx ctx7 setup</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (skill-creator·mcp-builder 등 앤트로픽 예시 스킬)</span>/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">붙인 뒤 이렇게 시켜요</span>예약 받는 페이지를 만들고 싶어. 코드 짜기 전에 설계부터 같이 정리하고, 내가 좋다고 하면 시작해 줘.</div>
+<h2>2️⃣ 디자인팀: 어디서 본 듯한 화면은 그만</h2>
+<p>AI가 만든 화면이 다 비슷해 보이는 문제를 줄여 줘요.</p>
+<table><tr><th>스킬</th><th>하는 일</th></tr><tr><td><b>ui-ux-pro-max</b></td><td>여러 스타일 중에서 어울리는 디자인 짜기</td></tr><tr><td><b>taste-skill</b></td><td>뻔하지 않은 화면 만들기</td></tr><tr><td><b>frontend-design</b></td><td>개성 있는 웹 화면</td></tr><tr><td><b>web-artifacts-builder</b></td><td>여러 화면이 얽힌 웹앱</td></tr><tr><td><b>canvas-design</b></td><td>포스터·이미지를 PNG·PDF로</td></tr><tr><td><b>algorithmic-art</b></td><td>코드로 그리는 그림</td></tr></table>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (ui-ux-pro-max)</span>/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (taste-skill)</span>/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p><b>아래 4개는</b> 1번에서 넣은 example-skills 안에 같이 들어 있어요. 따로 설치하지 않아도 돼요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">붙인 뒤 이렇게 시켜요</span>동네 꽃집 첫 화면을 만들어 줘. 보라색 그라데이션이나 흔한 카드 배치는 쓰지 말고, 방향 3개를 먼저 보여 줘.</div>
+<h2>3️⃣ 마케팅팀: 광고 계정과 검색을 살펴봐요</h2>
+<p>광고비가 어디서 새는지, 검색에 왜 안 나오는지 봐 줘요.</p>
+<table><tr><th>스킬</th><th>하는 일</th></tr><tr><td><b>claude-seo</b></td><td>사이트 검색 상태 진단</td></tr><tr><td><b>claude-ads</b></td><td>광고 계정 분석과 예산 점검</td></tr><tr><td><b>cro</b></td><td>방문자가 구매하게 페이지 고치기</td></tr><tr><td><b>marketing-psychology</b></td><td>사람 심리를 쓴 설득 방법</td></tr><tr><td><b>programmatic-seo</b></td><td>데이터로 검색용 페이지 여러 장</td></tr><tr><td><b>ai-seo</b></td><td>AI 답변에 내 글이 나오게</td></tr></table>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (claude-seo)</span>/plugin marketplace add AgriciDaniel/claude-seo
+/plugin install claude-seo@agricidaniel-claude-seo</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (claude-ads)</span>claude plugin install paid-ads --marketplace agricidaniel/claude-ads</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (cro·심리·검색 등 묶음)</span>npx skills add coreyhaines31/marketingskills -a claude-code</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">붙인 뒤 이렇게 시켜요</span>내 사이트 주소는 [주소]야. 검색에 안 나오는 이유를 중요한 순서로 5개만 찾아 주고, 오늘 고칠 것 하나를 골라 줘.</div>
+<h2>4️⃣ 콘텐츠팀: 글과 영상 기획을 맡겨요</h2>
+<p>무엇을 쓸지부터 초안까지 이어서 해 줘요.</p>
+<table><tr><th>스킬</th><th>하는 일</th></tr><tr><td><b>claude-blog</b></td><td>블로그 글 통째로 쓰기</td></tr><tr><td><b>social</b></td><td>SNS별 게시물 기획</td></tr><tr><td><b>content-strategy</b></td><td>뭘 만들지 주제와 계획</td></tr><tr><td><b>video</b></td><td>영상 대본</td></tr><tr><td><b>pillar-content</b></td><td>큰 글 하나를 중심으로 글 묶음 짜기</td></tr><tr><td><b>email-sequence</b></td><td>차례로 나가는 이메일</td></tr></table>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (claude-blog)</span>/plugin marketplace add AgriciDaniel/claude-blog
+/plugin install claude-blog@agricidaniel-blog</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p><b>나머지는</b> social·content-strategy·video와 이메일(emails)은 3번 마케팅 묶음에 같이 들어 있어요. pillar-content는 같은 이름의 저장소를 못 찾아서 content-strategy로 대신하면 돼요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">붙인 뒤 이렇게 시켜요</span>우리 가게는 [업종]이야. 이번 달 블로그 주제 4개를 정하고, 첫 글은 초안까지 써 줘. 모르는 내용은 지어내지 말고 나한테 물어봐.</div>
+<h2>5️⃣ 운영팀: 머릿속 순서를 매뉴얼로</h2>
+<p>나만 아는 일을 남도 할 수 있게 적어 줘요.</p>
+<table><tr><th>스킬</th><th>하는 일</th></tr><tr><td><b>sop-builder</b></td><td>업무 순서를 매뉴얼로 → 공식 process-doc</td></tr><tr><td><b>incident-postmortem</b></td><td>사고 원인과 재발 방지 → 공식 incident-response</td></tr><tr><td><b>business-case</b></td><td>비용과 수익 따지기 → 공식 process-optimization</td></tr><tr><td><b>launch-runbook</b></td><td>출시 체크리스트 → 공식 runbook</td></tr><tr><td><b>internal-comms</b></td><td>사내 공지와 보고</td></tr><tr><td><b>xlsx</b></td><td>수식 있는 엑셀 작업</td></tr></table>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (앤트로픽 공식 업무 묶음)</span>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install operations@knowledge-work-plugins
+claude plugin install engineering@knowledge-work-plugins</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 (엑셀·워드)</span>/plugin install document-skills@anthropic-agent-skills</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">붙인 뒤 이렇게 시켜요</span>매장 마감 순서를 말로 설명할게. 처음 온 알바도 따라 할 수 있게 체크리스트로 만들어 줘. 빠진 게 있으면 먼저 물어봐.</div>
+<h2>6️⃣ 재무팀: 돈 쓰기 전에 손익부터</h2>
+<p>숫자를 표로 만들어 주지만, 결정은 사람이 해야 해요.</p>
+<table><tr><th>스킬</th><th>하는 일</th></tr><tr><td><b>dcf-model</b></td><td>미래 현금 흐름으로 회사 가치 계산</td></tr><tr><td><b>3-statements</b></td><td>손익·재무·현금흐름표 잇기</td></tr><tr><td><b>lbo-model</b></td><td>빌린 돈으로 인수할 때의 수익 계산</td></tr><tr><td><b>comps-analysis</b></td><td>비슷한 회사와 비교</td></tr><tr><td><b>pitch-deck</b></td><td>투자 발표 자료</td></tr><tr><td><b>finance_skills</b></td><td>그 밖의 재무 스킬 묶음 → 공식 finance</td></tr></table>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (앤트로픽 공식 금융 묶음)</span>claude plugin marketplace add anthropics/financial-services
+claude plugin install financial-analysis@claude-for-financial-services
+claude plugin install pitch-agent@claude-for-financial-services
+claude plugin install finance@knowledge-work-plugins</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">붙인 뒤 이렇게 시켜요</span>월세 [금액], 재료비 [금액], 인건비 [금액], 한 잔에 [가격]이야. 하루 몇 잔을 팔아야 손해가 안 나는지 계산하고, 네가 가정한 숫자를 따로 적어 줘.</div>
+<h2>7️⃣ 법무팀: 깨알 계약서 대신 읽기</h2>
+<p>위험해 보이는 조항을 먼저 표시해 줘요. 변호사를 대신하지는 못해요.</p>
+<table><tr><th>스킬</th><th>하는 일</th></tr><tr><td><b>contract-review</b></td><td>위험한 조항 찾기 → 공식 review-contract</td></tr><tr><td><b>ai-legal-claude</b></td><td>계약·비밀유지 전반 → 공식 triage-nda</td></tr><tr><td><b>legal-risks</b></td><td>조항별 위험 정도 → 공식 legal-risk-assessment</td></tr><tr><td><b>compliance</b></td><td>개인정보 등 규정 점검 → 공식 compliance-check</td></tr><tr><td><b>docx</b></td><td>워드 문서와 변경 표시</td></tr><tr><td><b>sql-queries</b></td><td>데이터 조회문 → 공식 data 묶음</td></tr></table>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 (앤트로픽 공식 법무·데이터 묶음)</span>claude plugin install legal@knowledge-work-plugins
+claude plugin install data@knowledge-work-plugins</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">붙인 뒤 이렇게 시켜요</span>이 계약서에서 나한테 불리할 수 있는 조항만 골라 줘. 원문, 왜 위험한지, 상대에게 물어볼 말을 표로 정리해 줘. 이름과 주민번호는 가렸어.</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p><b>→ 공식 ○○</b> 표시는 원본에 나온 이름과 같은 저장소를 확인하지 못해서, <b>같은 일을 하는 앤트로픽 공식 스킬</b>로 바꿔 안내한 거예요.</p></div></div>
+<details><summary>안 될 때</summary><p><b>명령을 못 찾는다고 떠요</b> → 클로드 코드를 <code>claude update</code>로 최신으로 바꾸세요. <code>npx</code>가 없다면 Node.js를 먼저 설치해야 해요.<br><b>설치했는데 안 써요</b> → "○○ 스킬을 써서"라고 이름을 직접 말하세요.<br><b>느려졌어요</b> → 안 쓰는 플러그인을 <code>/plugin</code>에서 끄세요.</p></details>
+<details><summary>설치 전에 꼭 볼 것</summary><p>스킬은 내 컴퓨터에서 클로드가 따라 하는 지시문이에요. 만든 사람의 GitHub 페이지를 열어 설명을 읽고, 회사 컴퓨터라면 담당자에게 먼저 물어보세요. 계약서나 고객 정보는 이름·주민번호·계좌를 가리고 넣으세요.</p></details>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>한 팀만 붙여도 <b>매번 설명하던 일을 한마디로 시킬 수 있어요.</b> 일주일 뒤 가장 많이 쓴 스킬 하나를 골라 다음 팀으로 넓혀 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>돈과 계약은 AI 결과를 그대로 믿지 말고 사람이 꼭 확인하세요. 법률·세무·투자 조언이 아니에요. 설치 명령은 2026-12-25에 각 저장소 안내문에서 확인했고, 이후 바뀔 수 있어요. AI KOREA는 앤트로픽 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

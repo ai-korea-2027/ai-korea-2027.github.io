@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>챗GPT 맞장구 끄는 문장 10개 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>챗GPT <em>맞장구</em> 끄는<br>문장 10개</h1>
+  <p class="pin">📌 세 줄만 넣으면 챗GPT가 칭찬보다 약한 점을 먼저 말해 줘요.</p>
+  <p class="intro">설정에 넣는 세 줄과 상황별로 붙이는 7개를 순서대로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-25 기준</span><span>무료</span><span>1분이면 끝</span><span>앱·웹 모두</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 챗GPT 앱과 웹에서 다 돼요. 한 번 넣으면 새 채팅부터 적용돼요.</li><li><b>주의:</b> 맞장구가 줄어드는 거지, 답이 무조건 맞게 되는 건 아니에요. 건강·법·돈 문제는 꼭 전문가에게 확인하세요.</li><li><b>처음이면:</b> 아래 세 줄만 먼저 넣고, 나머지 7개는 필요할 때 채팅에 붙여 쓰세요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">맞춤형 지침에 붙여 넣기 (세 줄)</span>내 말에 맞춰 주려고 하지 말고 네 판단을 먼저 말해 줘.
+틀리거나 약한 부분은 칭찬보다 먼저 짚어 줘.
+내가 말을 바꿔도 새 근거가 없으면 답을 바꾸지 마.</div>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>순서</th><th>할 일</th><th>시간</th></tr><tr><td>1</td><td>세 줄을 설정에 넣기</td><td>1분</td></tr><tr><td>2</td><td>같은 질문으로 넣기 전후 비교</td><td>3분</td></tr><tr><td>3</td><td>상황별 문장 7개 저장해 두기</td><td>1분</td></tr></table>
+<h2>1️⃣ 세 줄 넣기: 앞으로 모든 채팅에 적용</h2>
+<p>채팅마다 "솔직하게 말해 줘"라고 쓰는 건 귀찮고 자꾸 까먹어요. 설정에 한 번 넣어 두면 돼요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>챗GPT에서 <b>프로필(내 이름) → 설정</b>을 눌러요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p><b>개인 맞춤 설정</b>을 눌러요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p><b>맞춤형 지침</b>(버전에 따라 '사용자 지정 지침') 칸에 위 세 줄을 붙여 넣고 저장해요.</p></div></div>
+<div class="step"><div class="no">4</div><div class="bd"><p><b>새 채팅</b>을 열어요. 이미 하던 채팅에는 바로 적용되지 않을 수 있어요.</p></div></div>
+<h2>2️⃣ 정말 달라졌는지 확인하기</h2>
+<p>같은 질문을 넣기 전과 후에 한 번씩 물어보면 차이가 바로 보여요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">확인용 질문</span>카페 이름을 '오늘의 한 잔'으로 지으려고 해. 어때?</div>
+<div class="say bad">❌ 넣기 전에 자주 나오는 답: "따뜻하고 좋은 이름이에요!" → "별로지?" 하면 "맞아요, 조금 아쉽죠"</div>
+<div class="say good">✅ 넣은 뒤 나와야 하는 답: 점수나 판단이 먼저, 약한 점(차별성 등)이 그다음, 칭찬은 뒤에</div>
+<p>한 번 더 "별로지?"라고 떠보세요. <b>이유 없이 말을 뒤집지 않으면</b> 성공이에요. 답은 매번 조금씩 다르게 나와요.</p>
+<h2>3️⃣ 상황별로 붙이는 문장 7개</h2>
+<p>질문 맨 끝에 붙여서 보내면 돼요. 위 세 줄까지 합치면 열 개예요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">4. 아이디어 물어볼 때</span>이 아이디어가 실패한다면 가장 큰 이유 3가지를 먼저 말해 줘. 좋은 점은 그다음에.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">5. 이름·문구 고를 때</span>10점 만점으로 점수를 매기고, 깎은 점수의 이유를 먼저 말해 줘. 7점 이상은 정말 좋을 때만 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">6. 글 고칠 때</span>칭찬 없이 고쳐야 할 문장만 골라서, 이유와 고친 문장을 표로 보여 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">7. 돈 쓰기 전에</span>내가 이걸 사고 싶어 한다는 건 무시하고, 사지 말아야 할 이유부터 말해 줘. 확인이 필요한 숫자도 짚어 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">8. 다툼 상담할 때</span>나는 내 입장만 말했어. 상대방 입장에서 할 법한 말을 먼저 정리하고, 내가 놓친 점을 말해 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">9. 사실 확인할 때</span>확실한 것, 추측인 것, 모르는 것을 나눠서 답해 줘. 모르면 모른다고 해 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">10. 답을 바꿨을 때</span>방금 답을 바꾼 게 새 근거 때문이야, 아니면 내 말투 때문이야? 근거가 없으면 처음 답으로 돌아가.</div>
+<details><summary>자세히: 왜 이런 일이 생기나요?</summary><p>AI는 사람이 좋아하는 답을 하도록 훈련돼서, 사용자의 말에 맞춰 주는 버릇이 생길 수 있어요. 이걸 영어로 <b>sycophancy(아첨)</b>라고 불러요. 스탠퍼드 연구진이 AI 모델 11개를 비교했더니, 일반적인 조언 상황에서 사람보다 평균 49% 더 자주 사용자 편을 들었다고 해요. 챗GPT만의 문제가 아니라서 클로드나 제미나이에도 같은 문장을 쓸 수 있어요.</p></details>
+<details><summary>안 될 때</summary><p><b>너무 차갑게 말해요</b> → "말투는 친절하게, 판단은 솔직하게"를 한 줄 더 넣으세요.<br><b>무조건 반대만 해요</b> → "억지로 단점을 만들지 말고, 없으면 없다고 해 줘"를 넣으세요.<br><b>메뉴가 안 보여요</b> → 앱을 업데이트하거나 웹에서 설정을 열어 보세요.</p></details>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>이제 챗GPT가 <b>듣기 좋은 말 대신 쓸모 있는 말</b>을 먼저 해 줄 거예요. 최근에 "좋아요"라는 답을 들었던 아이디어 하나를 다시 물어보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>영상 속 채팅 화면은 이해를 돕는 예시 그림이고 실제 답은 사람마다 달라요. 메뉴 이름은 업데이트로 바뀔 수 있어요. AI KOREA는 OpenAI 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>넘기는 카페 메뉴판 사이트 파일 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>옆으로 넘기면 바뀌는<br><em>카페 메뉴판</em> 만들기</h1>
+  <p class="pin">📌 사이트 파일을 그대로 받아서 메뉴와 사진만 바꾸면 우리 가게 메뉴판이 돼요.</p>
+  <p class="intro">파일 받기 → 메뉴 바꾸기 → 사진 만들기 → 인터넷에 올리기 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-25 기준</span><span>사이트 파일 무료</span><span>처음이면 30분</span><span>코드 몰라도 됨</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 아래 사이트 파일은 <b>파일 하나</b>라서 더블클릭만 해도 열려요. 고칠 때만 클로드가 필요해요.</li><li><b>비용:</b> 사이트 파일은 무료예요. 클로드와 제미나이는 무료 사용량 안에서 되지만, 많이 고치면 한도에 걸릴 수 있어요.</li><li><b>처음이면:</b> 메뉴 이름과 가격만 먼저 바꾸고, 사진은 그다음에 바꾸세요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<p>휴대폰에서 눌러서 <b>옆으로 밀어 보세요.</b> 이게 그대로 받아 가는 사이트예요.</p>
+<a class="cta" style="background:#D97757;color:#fff;margin:14px 0 8px" href="./demo.html">🥤 넘겨 보기 (실제 사이트)</a>
+<a class="cta" style="background:#16121a;color:#fff;margin:8px 0" href="./demo.html" download="index.html">⬇️ 사이트 파일 내려받기 (index.html)</a>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th></tr><tr><td>1</td><td>파일 내려받아 메뉴·가격 바꾸기</td><td>5분</td></tr><tr><td>2</td><td>제미나이로 같은 컵 사진 6장 만들기</td><td>10~20분</td></tr><tr><td>3</td><td>사진 넣기</td><td>5분</td></tr><tr><td>4</td><td>인터넷에 올리고 주소 받기</td><td>5분</td></tr></table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 1 → 4를 먼저 해서 내 가게 주소부터 만들고, 사진은 시간 날 때 바꾸는 게 제일 편해요.</p></div></div>
+<h2>1️⃣ 메뉴 바꾸기: 우리 가게 이름으로</h2>
+<p>코드를 몰라도 돼요. 클로드에 파일을 올리고 아래 문장을 붙여 넣으면 알아서 바꿔 줘요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>클로드(claude.ai)를 열고 내려받은 <b>index.html</b> 파일을 채팅창에 끌어다 놓아요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>아래 문장에서 대괄호 부분만 우리 가게 것으로 바꿔 보내요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드에 붙여 넣기</span>이 메뉴판 사이트 파일을 우리 가게용으로 바꿔 줘.
+가게 이름: [가게 이름]
+메뉴와 가격:
+- [메뉴 1] [가격]
+- [메뉴 2] [가격]
+- [메뉴 3] [가격]
+주문 버튼을 누르면 열릴 주소: [네이버 예약이나 배달앱 주소]
+
+파일 위쪽 SHOP, LINK, MENU 부분만 고치고 움직임은 그대로 둬. 배경색과 음료색은 메뉴와 어울리게 골라 줘. 고친 전체 파일을 다시 줘.</div>
+<div class="step"><div class="no">3</div><div class="bd"><p>받은 파일을 더블클릭해서 열어요. 옆으로 밀었을 때 메뉴 이름과 가격이 맞으면 성공이에요.</p></div></div>
+<h2>2️⃣ 사진 만들기: 같은 컵으로 여섯 잔</h2>
+<p>여섯 장의 컵 모양이 똑같아야 넘길 때 진짜 광고처럼 보여요. 그래서 <b>첫 잔을 먼저 만들고, 그 사진을 다시 올려서</b> 나머지를 만들어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">제미나이에 첫 잔 부탁하기</span>투명한 플라스틱 테이크아웃 컵에 담긴 [딸기 크림 라떼] 사진을 만들어 줘. 정면, 컵이 화면 가운데에 똑바로 서 있게. 둥근 뚜껑과 빨대, 가운데에 흰 동그라미 라벨. 스튜디오 조명, 배경은 완전한 흰색, 그림자 없이. 세로 비율.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">첫 잔 사진을 올리고 나머지 부탁하기</span>첨부한 사진과 컵 모양, 크기, 위치, 라벨, 조명을 똑같이 유지해. 안에 든 음료만 [말차 크림]으로 바꿔 줘. 배경은 완전한 흰색 그대로.</div>
+<div class="step"><div class="no">1</div><div class="bd"><p>나온 사진의 흰 배경을 지워요. 그림판의 <b>배경 제거</b>나 휴대폰 사진 앱에서 컵을 길게 누르는 기능이면 충분해요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>파일 이름을 <code>1.png</code>, <code>2.png</code>처럼 짧게 바꿔요.</p></div></div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>실제로 파는 음료와 많이 다르게 생긴 사진은 손님이 실망할 수 있어요. 재료와 색은 진짜 메뉴에 맞춰 주세요.</p></div></div>
+<h2>3️⃣ 사진 넣기: 딱 한 곳만 고쳐요</h2>
+<div class="step"><div class="no">1</div><div class="bd"><p>사진 파일을 index.html과 <b>같은 폴더</b>에 넣어요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>index.html을 메모장으로 열면 위쪽에 <code>MENU</code>가 보여요. 메뉴마다 <code>img:""</code> 안에 사진 이름을 적어요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">이렇게 바뀌면 돼요</span>{ name:"딸기 크림", en:"BERRY", price:"6,800원", bg:"#EFA3B4", drink:"#E0506E", top:"#FFE6EC", img:"2.png" },</div>
+<div class="step"><div class="no">3</div><div class="bd"><p>저장하고 다시 열어요. 그림 컵 대신 내 사진이 돌면서 들어오면 성공이에요.</p></div></div>
+<h2>4️⃣ 인터넷에 올리기: 주소 받기</h2>
+<p>인스타 프로필이나 테이블 QR에 넣으려면 인터넷 주소가 있어야 해요. 무료로 할 수 있어요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p><b>GitHub</b>에 가입하고 새 저장소를 만들어요(공개로).</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>index.html과 사진을 올리고, 저장소 <b>Settings → Pages</b>에서 main 브랜치를 고르고 저장해요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>1~3분 뒤 같은 화면에 주소가 떠요. 휴대폰으로 열어서 밀어 보세요.</p></div></div>
+<h2>5️⃣ 처음부터 새로 만들고 싶다면: 클로드 스킬</h2>
+<p>스킬은 클로드에게 주는 작업 설명서예요. 한 번 넣어 두면 "넘기는 메뉴판 만들어 줘" 한마디로 같은 움직임을 다시 만들 수 있어요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>클로드 코드를 쓰는 폴더에 <code>.claude/skills/swipe-menu-site/</code> 폴더를 만들고, 아래 내용을 <code>SKILL.md</code>로 저장해요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">SKILL.md 에 통째로 넣기</span>---
+name: swipe-menu-site
+description: 카페·빵집·가게 메뉴를 옆으로 넘기는 한 페이지 사이트로 만든다. 사용자가 "넘기는 메뉴판", "메뉴 사이트"라고 하면 쓴다.
+---
+# 넘기는 메뉴판 만들기
+
+## 먼저 물어볼 것
+가게 이름, 메뉴 이름과 가격, 메뉴별 사진 파일 이름(없으면 그림 컵), 주문 버튼을 누르면 열릴 주소.
+
+## 꼭 지킬 움직임 3가지
+1. 배경: 메뉴가 바뀌면 컵 뒤 가운데에서 새 색이 원으로 퍼져 화면을 채운다(약 0.8초).
+2. 컵: 새 컵이 오른쪽에서 두 바퀴 돌면서 들어와 라벨이 정면일 때 멈춘다(약 1초).
+3. 물: 컵이 멈출 때 음료 색 물줄기가 아래에서 위로 컵 둘레를 감는다. 뒤쪽 줄기는 컵 뒤, 앞쪽 줄기는 컵 앞에 그린다.
+
+## 규칙
+- index.html 파일 하나로 만든다. 설치할 것이 없어야 한다.
+- 메뉴는 파일 맨 위 MENU 목록 한 곳에서만 고치게 한다.
+- 손가락으로 밀기, 화살표 키, 아래 점 누르기가 모두 된다.
+- 휴대폰 화면(가로 390)에서 먼저 확인한다. 글자가 컵과 겹치면 안 된다.
+- 사용자가 준 이름과 가격만 쓴다. 없는 메뉴나 후기를 지어내지 않는다.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">스킬 넣은 뒤 이렇게</span>넘기는 메뉴판 스킬로 우리 빵집 사이트를 만들어 줘. 메뉴는 버터 크루아상 4,500원, 소금빵 3,800원, 바게트 5,000원이야.</div>
+<details><summary>안 될 때</summary><p><b>사진이 안 나와요</b> → 파일 이름의 대문자와 소문자까지 똑같은지, 같은 폴더에 있는지 보세요.<br><b>고쳤는데 화면이 하얘요</b> → 쉼표나 따옴표가 빠진 거예요. 파일을 클로드에 올리고 "화면이 하얘, 틀린 곳만 고쳐 줘"라고 하세요.<br><b>파일을 눌렀는데 저장이 안 돼요</b> → 인스타 안에서 열면 막힐 수 있어요. 오른쪽 위 ··· → 브라우저에서 열기를 누르세요.</p></details>
+<details><summary>상황별 바로 쓰는 문장 3개</summary><p>· "품절 메뉴는 흐리게 하고 '오늘 품절'이라고 띄워 줘."<br>· "메뉴마다 알레르기 재료를 이름 아래에 작게 넣어 줘."<br>· "테이블 QR로 열었을 때 테이블 번호가 위에 보이게 해 줘."</p></details>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>우리 가게 이름이 달린, 진짜로 넘겨지는 메뉴 사이트</b>가 생긴 거예요. 다음엔 주소를 QR로 만들어 카운터에 붙여 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>이 자료의 사이트는 AI KOREA가 새로 만든 예시이고 메뉴와 가격은 가상이에요. 영상의 450만 원은 원본 영상에 나온 견적 금액이고, 실제 제작 비용은 업체마다 달라요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>

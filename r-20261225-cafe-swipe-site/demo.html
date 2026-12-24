@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>넘기는 카페 메뉴판</title>
+<!-- 이 파일 하나로 돌아가요. 아래 MENU 만 우리 가게 메뉴로 바꾸면 끝! -->
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;overflow:hidden;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;touch-action:pan-y;user-select:none}
+  .bg{position:fixed;inset:0;transition:none}
+  .bg.next{clip-path:circle(0 at 50% 52%)}
+  .bg.go{transition:clip-path .8s cubic-bezier(.3,.7,.2,1);clip-path:circle(150% at 50% 52%)}
+  header{position:fixed;top:0;left:0;right:0;padding:22px 24px;display:flex;justify-content:space-between;font-weight:800;font-size:18px;z-index:5}
+  .ghost{position:fixed;top:30%;left:0;right:0;text-align:center;font-weight:900;font-size:26vw;line-height:1;color:#fff;opacity:.22;white-space:nowrap;letter-spacing:-.05em}
+  .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;perspective:1200px}
+  .wrap{position:relative;width:min(58vw,300px);aspect-ratio:300/440}
+  .wrap svg,.wrap .cup{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .cup img{width:100%;height:100%;object-fit:contain}
+  .spin{animation:spin 1s cubic-bezier(.2,.7,.2,1)}
+  @keyframes spin{from{transform:translateX(70vw) rotateY(-720deg)}to{transform:none}}
+  .water path{fill:none;stroke-width:20;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;pathLength:1}
+  .pour path{animation:pour .34s linear forwards}
+  .pour .s1{animation-delay:.55s}.pour .s2{animation-delay:.75s}.pour .s3{animation-delay:.95s}.pour .s4{animation-delay:1.15s}
+  @keyframes pour{to{stroke-dashoffset:0}}
+  .info{position:fixed;left:24px;right:24px;bottom:84px;display:flex;justify-content:space-between;align-items:flex-end;z-index:5}
+  h1{font-size:34px;letter-spacing:-.04em}.price{font-size:20px;font-weight:800;margin-top:4px}
+  .info button{border:0;border-radius:999px;background:#16121a;color:#fff;font:800 17px inherit;padding:15px 26px;font-family:inherit}
+  .dots{position:fixed;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:9px;z-index:5}
+  .dots button{width:16px;height:16px;border-radius:99px;border:3px solid #fff;padding:0;transition:width .3s}
+  .dots button.on{width:34px}
+  @media (prefers-reduced-motion:reduce){.spin,.pour path,.bg.go{animation-duration:.01s;transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="bg" id="bgA"></div><div class="bg next" id="bgB"></div>
+<header><span id="shop"></span><span id="count"></span></header>
+<div class="ghost" id="ghost"></div>
+<div class="stage"><div class="wrap">
+  <svg class="water" id="back" viewBox="0 0 300 440"><path class="s2" pathLength="1" d="M318 300 C 260 262, 40 262, -18 292"/><path class="s4" pathLength="1" d="M312 168 C 250 130, 50 132, -10 158"/></svg>
+  <div class="cup" id="cup"></div>
+  <svg class="water" id="front" viewBox="0 0 300 440"><path class="s1" pathLength="1" d="M-14 352 C 40 408, 270 396, 318 300"/><path class="s3" pathLength="1" d="M-18 292 C 40 196, 270 214, 312 168"/></svg>
+</div></div>
+<div class="info"><div><h1 id="name"></h1><div class="price" id="price"></div></div><button id="order">주문하기</button></div>
+<div class="dots" id="dots"></div>
+<script>
+/* ===== 여기만 바꾸세요 =====
+   img: 우리 가게 음료 사진 파일 이름 (배경을 지운 PNG 추천). 비워 두면 그림 컵이 나와요.
+   link: 주문 버튼을 누르면 열릴 주소 (네이버 예약, 배달앱, 카톡 채널 등) */
+const SHOP = "우리 카페";
+const LINK = "";
+const MENU = [
+  { name:"말차 크림",   en:"MATCHA",  price:"6,500원", bg:"#8DB58A", drink:"#5E9A4F", top:"#EAF3DD", img:"" },
+  { name:"딸기 크림",   en:"BERRY",   price:"6,800원", bg:"#EFA3B4", drink:"#E0506E", top:"#FFE6EC", img:"" },
+  { name:"유자 토닉",   en:"YUZU",    price:"6,300원", bg:"#F1D66A", drink:"#EFB01E", top:"#FFF3BF", img:"" },
+  { name:"흑임자 라떼", en:"SESAME",  price:"6,800원", bg:"#7A6E77", drink:"#3E363C", top:"#E3DEE1", img:"" },
+  { name:"카라멜 크림", en:"CARAMEL", price:"6,900원", bg:"#CF9358", drink:"#9A5A22", top:"#FBE3C4", img:"" },
+  { name:"코코넛 브루", en:"COCONUT", price:"6,700원", bg:"#E4CDAA", drink:"#6B4326", top:"#FFFDF6", img:"" },
+];
+/* ===== 아래는 안 건드려도 돼요 ===== */
+const $ = (id) => document.getElementById(id);
+let i = 0, busy = false;
+const cupSvg = (m) => `<svg viewBox="0 0 300 440"><path d="M172 ${10} L190 14 L176 130 L160 130Z" fill="${m.drink}"/>
+<path d="M62 122 C62 40 238 40 238 122Z" fill="#fff" opacity=".45"/><path d="M84 122 C80 78 128 60 150 74 C186 56 224 84 216 122Z" fill="${m.top}"/>
+<rect x="46" y="118" width="208" height="20" rx="10" fill="#fff"/><path d="M56 138 H244 L237 208 H63Z" fill="${m.top}"/><path d="M63 208 H237 L216 410 Q215 422 203 422 H97 Q85 422 84 410Z" fill="${m.drink}"/>
+<circle cx="150" cy="298" r="54" fill="#FFFDF8"/><text x="150" y="292" text-anchor="middle" font-size="27" font-weight="900" fill="#16121a">${m.name.split(" ")[0]}</text><text x="150" y="322" text-anchor="middle" font-size="27" font-weight="900" fill="#16121a">${m.name.split(" ")[1] || ""}</text></svg>`;
+const restart = (el, c) => { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+function draw(first) {
+  const m = MENU[i], cup = $("cup");
+  cup.innerHTML = ""; if (m.img) { const im = new Image(); im.src = m.img; im.alt = m.name; cup.append(im); } else cup.innerHTML = cupSvg(m);
+  $("shop").textContent = SHOP; $("count").textContent = `${i + 1} / ${MENU.length}`; $("name").textContent = m.name; $("price").textContent = m.price; $("ghost").textContent = m.en;
+  $("dots").innerHTML = ""; MENU.forEach((x, k) => { const b = document.createElement("button"); b.style.background = x.drink; b.className = k === i ? "on" : ""; b.setAttribute("aria-label", x.name); b.onclick = () => go(k); $("dots").append(b); });
+  ["back", "front"].forEach((id) => { $(id).style.stroke = `color-mix(in srgb, ${m.drink} 38%, white)`; restart($(id), "pour"); });
+  if (first) { $("bgA").style.background = m.bg; return; }
+  restart(cup, "spin");
+  const b = $("bgB"); b.className = "bg next"; b.style.background = m.bg; void b.offsetWidth; b.classList.add("go");
+  setTimeout(() => { $("bgA").style.background = m.bg; b.className = "bg next"; busy = false; }, 850);
+}
+function go(k) { k = (k + MENU.length) % MENU.length; if (busy || k === i) return; busy = true; i = k; draw(false); }
+let x0 = null;
+addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+addEventListener("pointerup", (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); });
+addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); });
+$("order").onclick = () => { if (LINK) location.href = LINK; else alert("파일 위쪽 LINK 에 주문 주소를 넣으면 여기로 연결돼요"); };
+draw(true);
+</script>
+</body>
+</html>
