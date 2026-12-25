@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2027 새해 빙고 질문 3개 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>새해 계획 대신<br><em>2027 빙고판</em></h1>
+  <p class="pin">📌 챗GPT에 질문 3개만 하면 내 약점까지 담은 빙고판이 나와요.</p>
+  <p class="intro">약점 듣기 → 목표 24개 → 빙고판 그림 → 잠금 화면 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-26 기준</span><span>무료 사용량 안에서 가능</span><span>10분</span><span>재미·참고용</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 평소에 쓰던 챗GPT에서 하세요. 대화가 쌓여 있을수록 잘 맞아요.</li><li><b>주의:</b> 약점 분석은 재미와 참고용이에요. 심리 검사나 진단이 아니에요.</li><li><b>처음이면:</b> 질문 3개를 <b>같은 채팅에서 순서대로</b> 보내기만 하면 돼요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">질문 1: 챗GPT에 붙여 넣기</span>내가 직접 말한 적은 없지만, 지금까지 나눈 대화에서 알아낸 것을 정리해 줘.
+1. 나에 대한 사실 5가지
+2. 내 생각 패턴 3가지
+3. 무의식적인 약점 3가지
+항목마다 어떤 대화에서 그렇게 봤는지 근거를 한 줄씩 적어 줘. 근거가 약하면 '추측'이라고 표시하고, 듣기 좋은 말로 돌려 말하지 마.</div>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>순서</th><th>할 일</th><th>시간</th></tr><tr><td>1</td><td>나도 몰랐던 약점 듣기</td><td>2분</td></tr><tr><td>2</td><td>약점을 이기는 목표 24개</td><td>3분</td></tr><tr><td>3</td><td>5x5 빙고판 그림</td><td>3분</td></tr><tr><td>4</td><td>잠금 화면에 걸기</td><td>1분</td></tr></table>
+<h2>1️⃣ 내 약점 듣기: 목표보다 먼저</h2>
+<p>해마다 같은 목표가 실패하는 건 의지보다 <b>내 버릇</b> 때문일 때가 많아요. 그래서 목표를 세우기 전에 버릇부터 봐요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>챗GPT에서 질문 1을 보내요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>'추측'이라고 표시된 건 그냥 넘겨도 돼요. 읽다가 뜨끔한 것 2개만 골라 두세요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">대화가 별로 없다면 이렇게</span>너랑 나눈 대화가 적으니까 나에게 질문 7개를 하나씩 해 줘. 올해 가장 후회한 일, 자주 미루는 일, 기운이 나는 순간을 꼭 물어봐. 다 답하면 내 약점 패턴 3가지를 정리해 줘.</div>
+<h2>2️⃣ 목표 24개: 작은 것부터 큰 것까지</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">질문 2: 이어서 붙여 넣기</span>이 약점을 이기면서 번아웃 없이 갈 수 있는 2027년 목표 24개를 세워 줘.
+- 하루면 되는 작은 것 8개, 마음먹고 한 번 해 볼 것 8개, 인생을 바꿀 큰 것 8개
+- '열심히 하기'처럼 흐린 말 말고, 했는지 안 했는지 바로 알 수 있게 숫자나 횟수로
+- 약점마다 도움이 되는 목표를 2개 이상
+목표, 크기(작게/중간/크게), 어떤 약점을 이기는지 표로 보여 줘.</div>
+<div class="step"><div class="no">1</div><div class="bd"><p>표가 나오면 하기 싫은 목표는 지워 달라고 하세요. 억지로 넣으면 안 하게 돼요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">마음에 안 드는 목표 바꾸기</span>[3번, 11번]은 안 할 것 같아. 더 재미있고 돈이 덜 드는 걸로 바꿔 줘.</div>
+<h2>3️⃣ 빙고판 만들기: 잠금 화면 크기로</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">질문 3: 이어서 붙여 넣기</span>이 목표 24개로 5x5 빙고판을 만들어 줘. 먼저 5x5 배치를 표로 보여 주고, 이어서 이미지로 그려 줘.
+배치: 가운데 칸은 '2027'. 어느 줄이든 작은 것과 큰 것이 섞이게.
+이미지: 세로 9대16, 휴대폰 잠금 화면용. 위쪽 4분의 1은 시계가 보이게 비워 줘. 칸마다 작은 그림 하나와 짧은 한글. 밝은 크림색 바탕, 글자는 크고 또렷하게.</div>
+<div class="step"><div class="no">1</div><div class="bd"><p>그림이 나오면 글자가 틀린 칸이 없는지 하나씩 확인해요. 한글은 가끔 틀려요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">글자가 틀렸을 때</span>[둘째 줄 넷째 칸] 글자가 틀렸어. '[맞는 글자]'로 고쳐 줘. 다른 칸은 그대로 둬.</div>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>글자가 계속 틀리면:</b> "글자 없이 그림과 빈칸만 그려 줘"라고 한 뒤, 휴대폰 사진 편집에서 글자를 직접 넣는 게 더 빨라요.</p></div></div>
+<h2>4️⃣ 걸어 두고 지우기: 여기서부터 게임이에요</h2>
+<div class="step"><div class="no">1</div><div class="bd"><p>그림을 저장하고 휴대폰 설정에서 <b>배경 화면 → 잠금 화면</b>으로 골라요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>한 칸을 해내면 사진 편집의 <b>펜</b>으로 동그라미를 치고 다시 걸어요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>한 줄이 되면 나에게 줄 선물을 미리 정해 두세요. 작은 것이어도 좋아요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">한 달에 한 번 점검</span>내 빙고판에서 이번 달에 지운 칸은 [칸 이름]이야. 다음 달에 한 줄을 완성하려면 어느 칸부터 하면 좋을지 하나만 골라 주고, 이번 주에 할 첫 행동을 5분짜리로 알려 줘.</div>
+<details><summary>안 될 때</summary><p><b>나를 모른다고 해요</b> → 메모리가 꺼져 있거나 대화가 적은 거예요. 위의 '질문 7개' 문장으로 시작하세요.<br><b>그림이 안 나와요</b> → 배치 표까지만 받고, 그림은 시간이 지난 뒤 다시 부탁하세요.<br><b>칸이 25개가 아니에요</b> → "가로 5칸 세로 5칸, 정확히 25칸"이라고 다시 말하세요.</p></details>
+<details><summary>상황별 바로 쓰는 문장 3개</summary><p>· "커플이 같이 하는 빙고판으로 바꿔 줘. 둘이 해야 지워지는 칸 10개."<br>· "아이와 함께 하는 가족 빙고로, 쉬운 말로 바꿔 줘."<br>· "돈 안 드는 목표로만 다시 짜 줘."</p></details>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>세상에 하나뿐인 내 2027 빙고판</b>이 잠금 화면에 걸린 거예요. 오늘 제일 쉬운 칸 하나부터 지워 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>이름, 주소, 병력처럼 민감한 내용은 채팅에 적지 마세요. 마음이 많이 힘들 때는 AI보다 가까운 사람이나 전문가와 먼저 이야기해 주세요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
