@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>와이파이 점검 프롬프트 6개 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE CODE</span>
+  <h1>느린 와이파이,<br><em>클로드한테</em> 물어보기</h1>
+  <p class="pin">📌 프롬프트 6개로 느린 원인과 모르는 기기를 찾아요.</p>
+  <p class="intro">원인 찾기 → 고칠 목록 → 연결 기기 → 백업 → 전후 비교 순서예요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요. 살펴보기부터 시작하고, 바꾸는 건 내가 고른 것만 해요.</p>
+  <div class="meta"><span>2026-12-27 기준</span><span>프롬프트 6개</span><span>10분</span><span>클로드 코드</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 와이파이가 느린 그 방에서, 느린 그 노트북으로 해요. 클로드 데스크톱 앱의 <b>코드(Code) 탭</b>이나 터미널의 클로드 코드에서 써요.</li><li><b>필요한 것:</b> 클로드 코드가 되는 요금제와 내 집 와이파이. 따로 깔 와이파이 앱은 없어요.</li><li><b>처음이면:</b> 아래 '1번 프롬프트' 하나만 붙여 넣으세요. 살펴보기만 하고 아무것도 바꾸지 않아요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<p>클로드 앱에서 코드 탭을 열고 아래 글을 통째로 붙여 넣어요. 명령을 실행해도 되는지 물으면 내용을 읽고 허용해요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">1번 프롬프트: 느린 원인 찾기 (아무것도 안 바꿈)</span>우리 집 와이파이가 왜 느린지 같이 찾아 줘. 나는 컴퓨터를 잘 모르는 사람이야.
+
+규칙
+- 지금은 '살펴보기'만 해. 내 컴퓨터나 공유기 설정은 아무것도 바꾸지 마.
+- 명령을 실행하기 전에 무슨 명령인지 한 줄로 쉽게 설명해 줘.
+- 공유기 비밀번호는 나한테 묻지 마. 공유기 관리 화면은 내가 직접 열게.
+- 결과는 전부 쉬운 한국어로 알려 줘.
+
+순서
+1. 지금 인터넷 속도(받기·올리기·반응 속도)를 재서 '와이파이_점검_전.txt' 파일로 저장해.
+2. 느린 원인이 와이파이(집 안) 쪽인지 통신사(집 밖) 쪽인지 가려 줘.
+3. 이 컴퓨터가 잡고 있는 와이파이의 신호 세기, 채널, 주파수(2.4GHz인지 5GHz인지)를 보여 줘.
+4. 주변 와이파이 중에 우리 집과 같은 채널을 쓰는 게 몇 개인지 알려 줘.
+5. 지금 인터넷을 가장 많이 쓰는 프로그램 5개를 찾아 줘.
+6. 마지막에 '원인으로 보이는 것'을 가능성 높은 순서로 정리해 줘.</div>
+<p>끝나면 속도와 원인 후보가 한국어로 정리돼요. <code>와이파이_점검_전.txt</code>는 나중에 비교할 때 써요.</p>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>순서</th><th>하는 일</th><th>누가 누르나</th></tr><tr><td>1</td><td>속도 재고 원인 찾기</td><td>클로드(살펴보기만)</td></tr><tr><td>2</td><td>고칠 목록과 되돌리는 법 받기</td><td>클로드</td></tr><tr><td>3</td><td>연결된 기기 전부 보기</td><td>클로드</td></tr><tr><td>4</td><td>모르는 기기 막기 · 공유기 설정 바꾸기</td><td><b>내가 직접</b>(클로드는 위치 안내)</td></tr><tr><td>5</td><td>다시 재서 비교</td><td>클로드</td></tr></table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>기억할 것:</b> 공유기 비밀번호는 클로드에 알려 주지 않아도 돼요. 관리 화면은 내가 열고, 클로드는 어느 버튼인지만 알려 주게 하면 안전해요.</p></div></div>
+<h2>1️⃣ 준비: 물어보고 실행하게 두기</h2>
+<div class="step"><div class="no">1</div><div class="bd"><p>클로드 데스크톱 앱을 열고 위쪽에서 <b>코드</b> 탭을 눌러요. 터미널을 쓰는 분은 아무 폴더에서 <code>claude</code>를 실행해요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>작업 폴더는 새 빈 폴더(예: 바탕화면의 <code>와이파이점검</code>)로 정해요. 결과 파일이 여기에 저장돼요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>권한 방식은 <b>명령마다 물어보는 기본 방식</b>으로 둬요. 자동 허용은 켜지 않아요.</p></div></div>
+<div class="step"><div class="no">4</div><div class="bd"><p>위의 1번 프롬프트를 붙여 넣어요.</p></div></div>
+<h2>2️⃣ 고칠 목록 받기</h2>
+<p>원인 정리가 끝나면 이어서 붙여 넣어요. 원하는 번호만 골라서 하면 돼요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">2번 프롬프트: 고칠 목록 + 되돌리는 법</span>방금 찾은 원인을 바탕으로 '고칠 목록'을 표로 만들어 줘.
+
+표의 칸: 번호 / 무엇을 바꾸나 / 어디서 바꾸나(이 컴퓨터 · 공유기 · 다른 기기) / 예상 효과 / 되돌리는 법
+
+- 아직 아무것도 바꾸지 마. 내가 번호를 말하면 그것만 해.
+- 공유기에서 바꿔야 하는 항목은 네가 직접 하지 말고, 내가 관리 화면에서 어느 메뉴의 어느 버튼을 누르면 되는지 순서대로 알려 줘.
+- 하나 바꿀 때마다 바꾸기 전 값을 '와이파이_되돌리기.txt'에 적어 둬.</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>자주 나오는 항목: 2.4GHz 대신 5GHz에 연결하기, 겹치는 채널 바꾸기, 뒤에서 도는 클라우드 올리기·업데이트 잠시 멈추기, 공유기 자리 옮기기, 공유기 껐다 켜기.</p></div></div>
+<h2>3️⃣ 우리 집 와이파이에 누가 붙어 있나</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">3번 프롬프트: 연결된 기기 전부 보기</span>지금 우리 집 와이파이(같은 네트워크)에 연결된 기기를 전부 찾아서 표로 보여 줘.
+
+표의 칸: 번호 / 기기 이름(알 수 있으면) / 만든 회사 / IP 주소 / 내 것으로 보이는지
+
+- 이름을 알 수 없는 기기는 '모름'이라고 적고, 어떤 종류일 가능성이 높은지 추측해 줘(예: TV, 스피커, 로봇청소기).
+- 아무 기기도 끊거나 막지 마. 목록만 보여 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">4번 프롬프트: 모르는 기기 확인하고 막기</span>위 목록에서 내 것은 [번호들]이야. 나머지는 모르는 기기야.
+
+- 모르는 기기가 정말 남의 것인지 확인하는 방법부터 알려 줘(예: 우리 집 기기를 하나씩 껐다 켜 보기).
+- 그래도 모르는 기기라면, 내 공유기 관리 화면에서 그 기기를 막는 방법을 메뉴 이름과 함께 순서대로 알려 줘. 버튼은 내가 직접 누를게.
+- 와이파이 비밀번호를 바꾸는 방법과, 바꾼 뒤 우리 집 기기를 다시 연결하는 순서도 알려 줘.</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>'모름'으로 나온다고 다 남의 기기는 아니에요. TV, 인공지능 스피커, 로봇청소기, 프린터, 게임기가 이름 없이 나오는 일이 많아요. 하나씩 껐다 켜 보며 확인한 뒤에 막으세요.</p></div></div>
+<h2>4️⃣ 공유기 설정 백업하고 바꾸기</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">5번 프롬프트: 바꾸기 전에 백업</span>공유기 설정을 바꾸기 전에 지금 설정을 백업해 두고 싶어. 내 공유기는 [공유기 스티커에 적힌 모델명]이야.
+
+- 관리 화면에서 '설정 백업(저장)' 메뉴가 어디 있는지 알려 줘.
+- 받은 백업 파일을 어디에 보관하면 좋은지, 나중에 되돌릴 때는 어떤 메뉴에서 불러오는지도 알려 줘.</div>
+<div class="step"><div class="no">1</div><div class="bd"><p>공유기 관리 화면은 주소창에 <code>192.168.0.1</code> 또는 <code>192.168.1.1</code>을 쳐서 열어요(공유기 밑면 스티커에 주소가 적혀 있어요).</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>로그인은 내가 직접 해요. 처음 비밀번호 그대로라면 이참에 바꿔 두세요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>백업 파일을 받은 다음, 2번 목록에서 고른 것만 하나씩 바꿔요.</p></div></div>
+<h2>5️⃣ 다시 재서 비교하기</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">6번 프롬프트: 전후 비교</span>고칠 목록에서 내가 고른 것을 다 바꿨어. 처음과 같은 방법으로 속도를 다시 재고,
+'와이파이_점검_전.txt'와 비교해서 받기·올리기·반응 속도가 각각 얼마나 달라졌는지 표로 보여 줘.
+달라지지 않았다면 다음으로 해 볼 것을 한 가지만 추천해 줘.</div>
+<details><summary>안 될 때</summary><p><b>코드 탭이 안 보여요</b> → 클로드 데스크톱 앱을 최신으로 올리거나, 터미널용 클로드 코드를 설치해서 쓰세요.<br><b>속도를 못 잰대요</b> → "다른 방법으로 속도를 재 줘"라고 하면 다른 방법을 찾아요. 그래도 안 되면 브라우저에서 속도 측정 사이트 결과를 적어 주세요.<br><b>기기가 몇 개 안 나와요</b> → 절전 중인 기기는 빠질 수 있어요. 공유기 관리 화면의 '연결된 기기' 목록 화면을 캡처해서 붙여 주면 더 정확해요.<br><b>통신사 쪽 문제래요</b> → 공유기에 선으로 연결해서 재도 느리면 통신사에 문의하는 게 맞아요.</p></details>
+<details><summary>자세히: 영상 속 사례와 이 자료가 다른 점</summary><p>영상 속 사례에서는 클로드가 공유기 스티커의 비밀번호로 직접 로그인했어요. 이 자료는 더 안전하게, <b>공유기 로그인과 버튼 누르기는 내가 하고 클로드는 위치만 알려 주는 방식</b>으로 적었어요. 원본 만든 분도 캡션에서 같은 방식을 안내해요.</p></details>
+<details><summary>자세히: 안전하게 쓰기</summary><p>내 집 와이파이에서만 하세요. 회사·학교·카페 와이파이를 살펴보는 것은 규정 위반이 될 수 있어요. 남의 공유기에 들어가는 것은 불법이에요. 명령을 허용하기 전에 클로드가 적어 준 설명을 꼭 읽으세요.</p></details>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>우리 집 와이파이가 왜 느린지, 누가 붙어 있는지</b>를 숫자로 아는 사람이 된 거예요. 1번 프롬프트부터 지금 해 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>속도 2배, 고칠 점 41가지, 모르는 기기 2대는 원본 영상에 나온 한 사람의 사례예요. 얼마나 빨라지는지는 집마다 달라요. 그래서 처음 잰 값을 저장해 두고 비교해요. AI KOREA는 앤트로픽 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
