@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>마크잇다운 사용법 정리 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>PDF 그냥 올리지 말고<br><em>마크잇다운</em>으로</h1>
+  <p class="pin">📌 PDF를 글 파일로 바꿔 넣으면 토큰을 최대 70% 덜 써요.</p>
+  <p class="intro">설치 → 파일 바꾸기 → 클로드에 넣기 → 여러 파일 한 번에 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-26 기준</span><span>무료</span><span>5분</span><span>파이썬 필요</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 내 컴퓨터(윈도우·맥)에서 해요. 마크잇다운(MarkItDown)은 마이크로소프트가 공개한 무료 도구예요.</li><li><b>필요한 것:</b> 파이썬 3.10 이상. 없으면 python.org에서 받아 설치해요(윈도우는 설치 첫 화면에서 'Add python.exe to PATH'에 체크).</li><li><b>처음이면:</b> 아래 두 줄만 따라 하세요. 설치 한 줄, 변환 한 줄이에요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<p>터미널(윈도우는 PowerShell, 맥은 터미널)을 열고 차례로 붙여 넣어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">1. 설치 (처음 한 번)</span>pip install "markitdown[all]"</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">2. PDF를 글 파일로 바꾸기</span>markitdown 보고서.pdf -o 보고서.md</div>
+<p>같은 폴더에 <code>보고서.md</code>가 생기면 성공이에요. 이 파일을 PDF 대신 클로드에 올리면 돼요.</p>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>올리는 방법</th><th>클로드가 하는 일</th><th>토큰</th></tr><tr><td>PDF 그대로</td><td>페이지를 이미지로 한 번, 글자로 한 번 읽어요</td><td>한 페이지 1,500~3,000</td></tr><tr><td>마크다운(.md)으로 바꿔서</td><td>글자만 읽어요</td><td>최대 70% 덜 써요</td></tr></table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>기억할 것:</b> 30장짜리 PDF 하나면 최대 9만 토큰이에요. 글 위주 문서일수록 바꿔서 넣는 쪽이 이득이에요.</p></div></div>
+<h2>1️⃣ 설치하기</h2>
+<div class="step"><div class="no">1</div><div class="bd"><p>터미널을 열어요. 윈도우는 시작 메뉴에서 <code>PowerShell</code>, 맥은 <code>터미널</code>을 검색해요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p><code>python --version</code>을 쳐서 3.10 이상인지 봐요. 숫자가 나오면 준비 끝이에요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>아래 한 줄을 붙여 넣고 엔터. 1~2분 걸려요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">설치</span>pip install "markitdown[all]"</div>
+<div class="step"><div class="no">4</div><div class="bd"><p><code>markitdown --help</code>를 쳐서 사용법이 나오면 설치된 거예요.</p></div></div>
+<h2>2️⃣ 파일 종류별로 바꾸기</h2>
+<p>파일 이름만 바꿔서 그대로 쓰면 돼요. 파일이 있는 폴더에서 터미널을 열면 편해요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">PDF: 보고서·논문 올릴 때</span>markitdown 보고서.pdf -o 보고서.md</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">워드: 계약서·기획서 올릴 때</span>markitdown 기획서.docx -o 기획서.md</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">파워포인트: 발표 자료 요약시킬 때</span>markitdown 발표.pptx -o 발표.md</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">엑셀: 표를 분석시킬 때</span>markitdown 매출.xlsx -o 매출.md</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">유튜브: 영상 내용을 글로 받을 때</span>markitdown "https://www.youtube.com/watch?v=영상주소" -o 영상.md</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>유튜브는 <b>자막이 있는 영상</b>에서 자막 글을 가져와요. 자막이 없는 영상은 내용이 거의 안 나와요.</p></div></div>
+<h2>3️⃣ 클로드에 넣고 바로 쓸 말 4개</h2>
+<p>바꾼 .md 파일을 클로드 대화창에 끌어다 놓고 아래 말을 붙여 넣어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">요약할 때</span>이 문서를 5줄로 요약하고, 숫자가 나오는 문장은 쪽 번호나 제목과 함께 따로 모아 줘. 문서에 없는 내용은 쓰지 마.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">내가 볼 것만 뽑을 때</span>나는 [내 역할]이야. 이 문서에서 내가 꼭 알아야 할 것 5가지와 내가 해야 할 일을 표로 정리해 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">표를 분석할 때</span>이 표에서 가장 크게 변한 항목 3개와 이유로 볼 만한 점을 알려 줘. 계산 과정도 보여 줘.</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">영상을 정리할 때</span>이 영상 자막을 주제별로 나눠서 핵심만 정리하고, 따라 할 순서가 있으면 번호로 적어 줘.</div>
+<h2>4️⃣ 여러 파일을 한 번에</h2>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">윈도우 PowerShell: 폴더 안 PDF 전부</span>Get-ChildItem *.pdf | ForEach-Object { markitdown $_.Name -o ($_.BaseName + ".md") }</div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">맥 터미널: 폴더 안 PDF 전부</span>for f in *.pdf; do markitdown "$f" -o "${f%.pdf}.md"; done</div>
+<details><summary>안 될 때</summary><p><b>pip를 찾을 수 없대요</b> → 파이썬을 다시 설치하면서 PATH 체크를 켜거나, <code>python -m pip install "markitdown[all]"</code>로 해 보세요.<br><b>markitdown을 찾을 수 없대요</b> → 터미널을 닫았다 다시 열거나 <code>python -m markitdown 보고서.pdf -o 보고서.md</code>로 해 보세요.<br><b>글이 거의 안 나와요</b> → 종이를 스캔한 PDF(글자가 그림인 파일)예요. 이런 파일은 PDF 그대로 올리는 편이 나아요.<br><b>한글 파일 이름에서 오류가 나요</b> → 파일 이름을 영어로 바꾸고 다시 해 보세요.</p></details>
+<details><summary>자세히: 언제는 PDF 그대로가 나은가</summary><p>그래프, 도면, 사진처럼 <b>그림을 봐야 답할 수 있는 질문</b>이면 PDF 그대로 올리세요. 마크다운으로 바꾸면 제목·목록·표·링크는 남지만 그림 속 내용은 빠져요. 글과 표가 중심인 보고서, 논문 본문, 계약서, 회의 자료는 바꿔서 넣는 쪽이 좋아요.</p></details>
+<details><summary>자세히: 안전하게 쓰기</summary><p>변환은 내 컴퓨터 안에서 돼요. 다만 사진 설명과 음성 받아쓰기 기능은 인터넷 서비스를 쓰니, 민감한 파일에는 쓰지 마세요. 회사 문서는 회사 규정을 먼저 확인하세요.</p></details>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>같은 한도로 더 많은 문서를 읽히는 클로드</b>가 된 거예요. 오늘 올리려던 PDF 하나로 먼저 해 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>한 페이지 1,500~3,000 토큰, 30장 최대 9만, 최대 70% 절약은 원본 영상에 나온 숫자예요. 문서 종류에 따라 달라져요. 설치와 명령어는 2026-12-26에 마이크로소프트 공식 안내문에서 확인했어요. AI KOREA는 앤트로픽·마이크로소프트 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
