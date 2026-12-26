@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 커넥터 5개 설치 문장 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+
+  /* room box + big dock (2026-12-27) */
+  .room { background:#FFE14A; border:2px solid #F5C400; border-radius:20px; padding:20px 20px 22px; margin:18px 0 24px; word-break:keep-all; color:#2B2340; }
+  .room p, .room li { color:#1F1A2E; font-weight:700; }
+  .room .t { font-size:20px; font-weight:900; line-height:1.4; margin:0 0 4px; letter-spacing:-.02em; }
+  .room p.s { font-size:16px; font-weight:900; color:#C2320F; margin:0 0 14px; }
+  .room p { font-size:15.5px; line-height:1.7; margin:0 0 12px; }
+  .room ul { list-style:none; padding:0; margin:0 0 14px; }
+  .room li { font-size:15.5px; line-height:1.6; margin:7px 0; }
+  .room .join { display:block; text-align:center; background:#1F1A2E; color:#FFE14A; font-weight:900; font-size:17px; text-decoration:none; padding:16px; border-radius:14px; }
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#E02424; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:2px solid #B91C1C; box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:15px; font-weight:800; color:#fff; line-height:1.3; text-align:center; }
+  .dock .lbl b { color:#FFE14A; }
+  .dock .go { background:#111; color:#fff; font-weight:900; font-size:17.5px; text-align:center; text-decoration:none; border-radius:16px; padding:17px 16px; box-shadow:0 4px 0 #7F1212; white-space:nowrap; }
+  main { padding-bottom:170px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>클로드 필수<br><em>커넥터 5개</em> 설치</h1>
+  <section class="room" id="room">
+    <p class="t">📌 AI 인사이트 공유방 모집</p>
+    <p class="s">🚨 AI, 한 달만 손 놓아도 뒤처집니다</p>
+    <p>어제 나온 기능이 오늘은 구버전이 되고, 남들은 벌써 AI로 일을 자동으로 돌리고 있습니다. 근데 막상 해보려면 뭐부터 해야 할지, 어떻게 세팅하는지 막막하죠.</p>
+    <ul><li>⚡ 새로 나온 AI 소식을 빠르게 정리해 드리고</li><li>⚡ 혼자선 어려운 AI 자동화를 따라 하기 쉽게 알려드리고</li><li>⚡ 막히는 건 바로 물어보고 해결합니다</li></ul>
+    <p>AI를 내 일에 적용해보고 싶은 사람이라면 누구나 환영합니다.</p>
+    <a class="join" href="https://open.kakao.com/o/p17FIa2i">💬 총 1만 명 AI 공유방 들어가기</a>
+  </section>
+  <p class="pin">📌 붙여 넣으면 클로드가 하나씩 설치하고 확인해 줘요.</p>
+  <p class="intro">한 번에 설치하는 문장 → 커넥터별 명령어 → 써 보는 문장 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-27 기준</span><span>클로드 코드</span><span>10분</span><span>쓸 것만 설치</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 명령어는 <b>클로드 코드</b>(터미널에서 쓰는 클로드)용이에요. 클로드 앱만 쓰신다면 5번 컴포지오와 '앱에서 붙이기' 안내를 보세요.</li><li><b>꼭 알아 둘 것:</b> 다섯 개 다 깔 필요는 없어요. 커넥터가 많으면 클로드가 읽을 것도 늘어요. 내가 쓸 것만 고르세요.</li><li><b>처음이면:</b> 키도 가입도 필요 없는 <b>플레이라이트</b> 하나부터 해 보세요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<p>클로드 코드를 열고 아래 문장을 통째로 붙여 넣으세요. 클로드가 하나씩 설치하고 확인해 줘요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>아래 MCP 서버(커넥터)를 내 클로드 코드에 하나씩 설치해 줘.
+하나 설치할 때마다 `claude mcp list`로 붙었는지 확인하고, 로그인이 필요하면 멈추고 나에게 알려 줘.
+API 키가 필요한 건 키를 지어내지 말고, 내가 넣을 자리만 알려 줘.
+
+1) 플레이라이트 (키 없음)
+claude mcp add playwright npx @playwright/mcp@latest
+
+2) 파이어크롤 (브라우저 로그인)
+claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp-oauth
+
+3) 포스트호그 (브라우저 로그인)
+claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user
+
+4) 퍼플렉시티 (API 키 필요. YOUR_API_KEY 자리는 내가 직접 바꿀게)
+claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header "Authorization: Bearer YOUR_API_KEY"
+
+다 끝나면 무엇이 붙었고 무엇이 남았는지 표로 정리해 줘.</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>컴포지오는 공식 설치 명령어가 따로 없어서 이 문장에서 뺐어요. 아래 5번에서 주소 하나로 붙여요.</p></div></div>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>커넥터</th><th>클로드가 할 수 있게 되는 일</th><th>필요한 것</th></tr><tr><td>1. 퍼플렉시티</td><td>지금 인터넷을 검색하고 깊게 조사</td><td>API 키(퍼플렉시티 API 페이지에서 발급)</td></tr><tr><td>2. 파이어크롤</td><td>웹페이지를 읽고 내용을 뽑기</td><td>브라우저 로그인(가입)</td></tr><tr><td>3. 포스트호그</td><td>내 서비스 방문 기록을 읽고 분석</td><td>포스트호그 계정 로그인</td></tr><tr><td>4. 플레이라이트</td><td>브라우저를 직접 클릭하고 입력</td><td>없음(노드 20 이상)</td></tr><tr><td>5. 컴포지오</td><td>커넥터 하나로 여러 앱에 접속</td><td>컴포지오 계정 로그인</td></tr></table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 플레이라이트 → 파이어크롤 → 퍼플렉시티 → (내 서비스가 있으면) 포스트호그 → (앱을 많이 쓰면) 컴포지오</p></div></div>
+<h2>1️⃣ 퍼플렉시티: 클로드에 검색 붙이기</h2>
+<p>최근 소식을 물었는데 옛날 이야기가 나올 때가 있죠. 검색 커넥터를 붙이면 지금 인터넷에서 찾아와요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>퍼플렉시티 API 페이지에서 API 키를 만들어요. 요금은 퍼플렉시티 쪽 안내를 확인하세요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>아래 명령어에서 <b>YOUR_API_KEY</b>만 내 키로 바꿔서 터미널에 넣어요. 키는 남에게 보여 주지 마세요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header "Authorization: Bearer YOUR_API_KEY"</div>
+<div class="step"><div class="no">3</div><div class="bd"><p><code>claude mcp list</code>에 perplexity가 보이면 성공이에요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">써 보기 (클로드 코드에)</span>퍼플렉시티로 &lt;주제&gt;의 최근 소식을 찾아서, 출처 링크와 함께 5줄로 정리해 줘.</div>
+<h2>2️⃣ 파이어크롤: 어떤 웹페이지든 읽기</h2>
+<p>주소만 주면 페이지 내용을 깔끔하게 가져와요. 내 사이트 색·글꼴 정리나 여러 사이트 비교에 좋아요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp-oauth</div>
+<div class="step"><div class="no">1</div><div class="bd"><p>클로드 코드 안에서 <code>/mcp</code>를 입력하고 firecrawl을 골라 브라우저로 로그인해요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>목록에 연결됨으로 보이면 성공이에요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">써 보기 (클로드 코드에)</span>파이어크롤로 &lt;내 사이트 주소&gt;를 읽고, 쓰인 색과 글꼴, 말투를 브랜드 키트 표로 정리해 줘.</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>클로드 앱에서는 설정의 커넥터 목록에서 Firecrawl을 찾아 연결할 수도 있어요. 사이트 전체를 훑는 기능은 키가 필요해요.</p></div></div>
+<h2>3️⃣ 포스트호그: 내 서비스 전담 탐정</h2>
+<p>방문자가 어디서 나가는지 숫자를 직접 뒤지기는 힘들어요. 포스트호그를 쓰고 있다면 클로드에게 물어볼 수 있어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user</div>
+<div class="step"><div class="no">1</div><div class="bd"><p><code>/mcp</code>에서 posthog를 골라 브라우저로 로그인해요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>내 프로젝트 이름이 보이면 성공이에요. 포스트호그를 안 쓰고 있다면 이 커넥터는 건너뛰어도 돼요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">써 보기 (클로드 코드에)</span>포스트호그에서 지난 7일 동안 방문자가 어느 단계에서 가장 많이 나갔는지 찾아 주고, 고칠 곳 3가지를 제안해 줘.</div>
+<h2>4️⃣ 플레이라이트: 클로드에게 손 달아 주기</h2>
+<p>여기서부터는 읽기가 아니라 <b>행동</b>이에요. 클로드가 브라우저를 열어 직접 누르고 입력해요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">터미널에 붙여 넣기</span>claude mcp add playwright npx @playwright/mcp@latest</div>
+<div class="step"><div class="no">1</div><div class="bd"><p>키가 필요 없어요. 내 컴퓨터에서만 돌아가요(노드 20 이상 필요).</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>아래 문장을 보내고 브라우저 창이 뜨면 성공이에요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">써 보기 (클로드 코드에)</span>플레이라이트로 &lt;주소&gt;를 열고, 문의 양식에 테스트 값을 넣어 본 뒤 화면이 어떻게 바뀌는지 알려 줘. 실제 전송은 하지 마.</div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>직접 누르는 도구라서 결제·삭제·전송처럼 되돌리기 어려운 일은 맡기기 전에 꼭 '하기 전에 먼저 물어봐'라고 적어 주세요.</p></div></div>
+<h2>5️⃣ 컴포지오: 커넥터 하나로 여러 앱</h2>
+<p>지메일, 캘린더, 노션, 드라이브를 하나하나 따로 붙이기 번거로울 때 써요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>컴포지오에 가입해요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>클로드 앱 → 설정 → 커넥터 → <b>사용자 지정 커넥터 추가</b>를 눌러요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>아래 주소를 붙여 넣고 브라우저에서 로그인해요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">커넥터 주소 칸에 붙여 넣기</span>https://connect.composio.dev/mcp</div>
+<div class="step"><div class="no">4</div><div class="bd"><p>쓸 앱(지메일 등)을 컴포지오에서 연결하면 준비 끝이에요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">써 보기 (클로드에)</span>컴포지오로 연결된 앱 목록을 보여 주고, 오늘 캘린더 일정을 노션에 정리하기 전에 무엇을 할지 먼저 말해 줘.</div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>사용자 지정 커넥터는 요금제에 따라 메뉴가 안 보일 수 있어요. 컴포지오 쪽 설치 방법은 자주 바뀌니 공식 안내를 함께 확인하세요.</p></div></div>
+<details><summary>안 될 때</summary><p><b>claude 명령어를 못 찾아요</b> → 클로드 코드가 설치돼 있어야 해요. 터미널에서 <code>claude</code>가 열리는지 먼저 보세요.<br><b>목록에는 있는데 연결 실패</b> → <code>/mcp</code>에서 그 커넥터를 골라 다시 로그인하세요.<br><b>플레이라이트가 안 떠요</b> → <code>node -v</code>가 20 이상인지 확인하세요.<br><b>퍼플렉시티가 401</b> → 키 앞의 Bearer와 빈칸이 빠지지 않았는지 보세요.<br><b>지우고 싶어요</b> → <code>claude mcp remove 이름</code></p></details>
+<details><summary>상황별 바로 쓰는 문장 3개</summary><p>· "파이어크롤로 경쟁사 세 곳의 가격 페이지를 읽고 비교표를 만들어 줘. 못 읽은 곳은 '확인 못 함'이라고 적어."<br>· "퍼플렉시티로 찾은 내용에는 출처 링크를 꼭 붙여 줘."<br>· "플레이라이트로 우리 사이트 회원가입 흐름을 끝까지 눌러 보고 막히는 곳을 알려 줘. 실제 가입은 하지 마."</p></details>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 클로드가 <b>검색하고, 읽고, 분석하고, 직접 누르고, 내 앱에 접속하는</b> 준비가 된 거예요. 오늘은 플레이라이트 하나만 붙여서 써 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>명령어는 2026-12-27에 각 도구 공식 안내에서 확인했어요. 도구 쪽에서 바뀔 수 있으니 안 되면 공식 안내를 보세요. 연결한 커넥터는 내 계정 권한으로 움직이니, 믿을 수 있는 것만 연결하세요. 원본 영상의 파일과 똑같은 자료는 아니고, AI KOREA는 앤트로픽 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 여러 방 합쳐 <b>총 1만 명</b>이 함께해요</span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">총 1만 명 AI 정보방 입장하기 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
