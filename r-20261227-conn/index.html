@@ -125,8 +125,12 @@ claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user
 4) 퍼플렉시티 (API 키 필요. YOUR_API_KEY 자리는 내가 직접 바꿀게)
 claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header "Authorization: Bearer YOUR_API_KEY"
 
+5) 컴포지오 (설치 명령어가 따로 없음)
+이건 네가 설치하지 말고, 클로드 앱 설정 → 커넥터 → 사용자 지정 커넥터 추가에
+https://connect.composio.dev/mcp 를 넣는 순서만 나에게 안내해 줘.
+
 다 끝나면 무엇이 붙었고 무엇이 남았는지 표로 정리해 줘.</div>
-<div class="callout info"><div class="ic">💬</div><div class="bd"><p>컴포지오는 공식 설치 명령어가 따로 없어서 이 문장에서 뺐어요. 아래 5번에서 주소 하나로 붙여요.</p></div></div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p>컴포지오만 공식 설치 명령어가 없어서, 주소를 넣는 방법을 안내받게 해 뒀어요. 자세한 순서는 아래 5번에 있어요.</p></div></div>
 <h2>📋 한 장 요약</h2>
 <table><tr><th>커넥터</th><th>클로드가 할 수 있게 되는 일</th><th>필요한 것</th></tr><tr><td>1. 퍼플렉시티</td><td>지금 인터넷을 검색하고 깊게 조사</td><td>API 키(퍼플렉시티 API 페이지에서 발급)</td></tr><tr><td>2. 파이어크롤</td><td>웹페이지를 읽고 내용을 뽑기</td><td>브라우저 로그인(가입)</td></tr><tr><td>3. 포스트호그</td><td>내 서비스 방문 기록을 읽고 분석</td><td>포스트호그 계정 로그인</td></tr><tr><td>4. 플레이라이트</td><td>브라우저를 직접 클릭하고 입력</td><td>없음(노드 20 이상)</td></tr><tr><td>5. 컴포지오</td><td>커넥터 하나로 여러 앱에 접속</td><td>컴포지오 계정 로그인</td></tr></table>
 <div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 플레이라이트 → 파이어크롤 → 퍼플렉시티 → (내 서비스가 있으면) 포스트호그 → (앱을 많이 쓰면) 컴포지오</p></div></div>
