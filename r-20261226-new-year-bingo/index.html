@@ -71,6 +71,22 @@
   .dock .lbl b { color:var(--coral); }
   .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
   main { padding-bottom:110px; }
+
+  /* room box + big dock (2026-12-27) */
+  .room { background:linear-gradient(180deg,#FFF4EC,#FFFDF9); border:2px solid var(--coral); border-radius:20px; padding:20px 20px 22px; margin:18px 0 24px; word-break:keep-all; color:#2B2340; }
+  .room p, .room li { color:#2B2340; }
+  .room .t { font-size:20px; font-weight:900; line-height:1.4; margin:0 0 4px; letter-spacing:-.02em; }
+  .room p.s { font-size:16px; font-weight:800; color:#D97757; margin:0 0 14px; }
+  .room p { font-size:15.5px; line-height:1.7; margin:0 0 12px; }
+  .room ul { list-style:none; padding:0; margin:0 0 14px; }
+  .room li { font-size:15.5px; line-height:1.6; margin:7px 0; }
+  .room .join { display:block; text-align:center; background:#FEE500; color:#191919; font-weight:900; font-size:17px; text-decoration:none; padding:16px; border-radius:14px; }
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.96); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:15px; font-weight:800; color:#2B2340; line-height:1.3; text-align:center; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { background:var(--coral); color:#fff; font-weight:900; font-size:17.5px; text-align:center; text-decoration:none; border-radius:16px; padding:17px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:170px; }
 </style>
 </head>
 <body>
@@ -78,6 +94,14 @@
   <img class="hero" src="hero.png" alt="">
   <span class="chip">AI TIP</span>
   <h1>새해 계획 대신<br><em>2027 빙고판</em></h1>
+  <section class="room" id="room">
+    <p class="t">📌 AI 인사이트 공유방 모집</p>
+    <p class="s">🚨 AI, 한 달만 손 놓아도 뒤처집니다</p>
+    <p>어제 나온 기능이 오늘은 구버전이 되고, 남들은 벌써 AI로 일을 자동으로 돌리고 있습니다. 근데 막상 해보려면 뭐부터 해야 할지, 어떻게 세팅하는지 막막하죠.</p>
+    <ul><li>⚡ 새로 나온 AI 소식을 빠르게 정리해 드리고</li><li>⚡ 혼자선 어려운 AI 자동화를 따라 하기 쉽게 알려드리고</li><li>⚡ 막히는 건 바로 물어보고 해결합니다</li></ul>
+    <p>AI를 내 일에 적용해보고 싶은 사람이라면 누구나 환영합니다.</p>
+    <a class="join" href="https://open.kakao.com/o/p17FIa2i">💬 총 1만 명 AI 공유방 들어가기</a>
+  </section>
   <p class="pin">📌 챗GPT에 질문 3개만 하면 내 약점까지 담은 빙고판이 나와요.</p>
   <p class="intro">약점 듣기 → 목표 24개 → 빙고판 그림 → 잠금 화면 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
   <div class="meta"><span>2026-12-26 기준</span><span>무료 사용량 안에서 가능</span><span>10분</span><span>재미·참고용</span></div>
@@ -137,8 +161,8 @@
   <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
 </main>
 <nav class="dock" aria-label="AI 정보방"><div class="in">
-  <span class="lbl">📌 매일 올라오는 <b>최신 AI 정보</b></span>
-  <a class="go" href="https://open.kakao.com/o/p17FIa2i">AI 인사이트 공유방 입장 →</a>
+  <span class="lbl">📌 여러 방 합쳐 <b>총 1만 명</b>이 함께해요</span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">총 1만 명 AI 정보방 입장하기 →</a>
 </div></nav>
 <script>
 function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
