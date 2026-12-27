@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2027 달력 요청문 2종 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+
+  /* room box + big dock (2026-12-27) */
+  .room { background:#FFE14A; border:2px solid #F5C400; border-radius:20px; padding:20px 20px 22px; margin:18px 0 24px; word-break:keep-all; color:#2B2340; }
+  .room p, .room li { color:#1F1A2E; font-weight:700; }
+  .room .t { font-size:20px; font-weight:900; line-height:1.4; margin:0 0 4px; letter-spacing:-.02em; }
+  .room p.s { font-size:16px; font-weight:900; color:#C2320F; margin:0 0 14px; }
+  .room p { font-size:15.5px; line-height:1.7; margin:0 0 12px; }
+  .room ul { list-style:none; padding:0; margin:0 0 14px; }
+  .room li { font-size:15.5px; line-height:1.6; margin:7px 0; }
+  .room .join { display:block; text-align:center; background:#1F1A2E; color:#FFE14A; font-weight:900; font-size:17px; text-decoration:none; padding:16px; border-radius:14px; }
+  .below { background:#fff; color:#1F1A2E; border:2px dashed #1F1A2E; border-radius:16px; text-align:center; font-size:18px; font-weight:900; line-height:1.5; padding:14px 16px; margin:0 0 26px; word-break:keep-all; }
+  .below span { display:block; font-size:14.5px; font-weight:700; color:#5B5568; }
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#E02424; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:2px solid #B91C1C; box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; flex-direction:column-reverse; align-items:stretch; gap:10px; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:15px; font-weight:800; color:#fff; line-height:1.3; text-align:center; }
+  .dock .lbl b { color:#FFE14A; }
+  .dock .go { background:#111; color:#fff; font-weight:900; font-size:17.5px; text-align:center; text-decoration:none; border-radius:16px; padding:17px 16px; box-shadow:0 4px 0 #7F1212; white-space:nowrap; }
+  main { padding-bottom:170px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">AI TIP</span>
+  <h1>2027 달력, 사지 말고<br><em>챗GPT로 12장</em></h1>
+  <section class="room" id="room">
+    <p class="t">📌 AI 인사이트 공유방 모집</p>
+    <p class="s">🚨 AI, 한 달만 손 놓아도 뒤처집니다</p>
+    <p>어제 나온 기능이 오늘은 구버전이 되고, 남들은 벌써 AI로 일을 자동으로 돌리고 있습니다. 근데 막상 해보려면 뭐부터 해야 할지, 어떻게 세팅하는지 막막하죠.</p>
+    <ul><li>⚡ 새로 나온 AI 소식을 빠르게 정리해 드리고</li><li>⚡ 혼자선 어려운 AI 자동화를 따라 하기 쉽게 알려드리고</li><li>⚡ 막히는 건 바로 물어보고 해결합니다</li></ul>
+    <p>AI를 내 일에 적용해보고 싶은 사람이라면 누구나 환영합니다.</p>
+    <a class="join" href="https://open.kakao.com/o/p17FIa2i">💬 총 1만 명 AI 공유방 들어가기</a>
+  </section>
+  <p class="below">👇 자료는 바로 아래에 있어요</p>
+  <p class="pin">📌 사진과 일정을 넣으면 우리 집만의 2027 달력 12장이 나와요.</p>
+  <p class="intro">우리 집용 → 선생님·원장님용 → 인쇄 전 확인 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-26 기준</span><span>무료(챗GPT)</span><span>한 장 2분</span><span>날짜는 꼭 확인</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 챗GPT 앱이나 chatgpt.com에서 해요. 무료 계정도 그림을 만들 수 있어요. 다만 무료는 하루에 만들 수 있는 장수가 정해져 있어서, 12장을 이틀쯤에 나눠 만든다고 생각하면 편해요.</li><li><b>준비물:</b> 넣고 싶은 사진 2~4장(가족·아이·반려동물), 그리고 휴대폰 달력에 적어 둔 내년 일정.</li><li><b>처음이면:</b> 아래 '바로 해 보기' 한 칸만 붙여 넣어 보세요. 1월 한 장이 먼저 나와요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<p>챗GPT를 열고, 입력창 왼쪽 <b>+</b> 버튼으로 사진을 2~4장 올린 다음 아래 글을 붙여 넣어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">챗GPT 입력창에 붙여 넣기</span>첨부한 사진 분위기를 살려서 2027년 1월 달력을 세로 A4 비율 이미지 한 장으로 만들어 줘. 일요일 시작, 요일은 한글, 날짜 숫자는 크고 또렷하게, 한국 공휴일은 빨간색으로. 위쪽에는 사진 속 우리 가족 느낌의 겨울 그림을 넣어 줘.</div>
+<p>1~2분 뒤에 달력 그림이 한 장 나오면 성공이에요. 마음에 들면 아래 전체 요청문으로 12장을 이어서 만들어요.</p>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>순서</th><th>할 일</th><th>걸리는 시간</th><th>이럴 때</th></tr><tr><td>1</td><td>사진·일정 모으기</td><td>3분</td><td>휴대폰 달력을 보면서 적어요</td></tr><tr><td>2</td><td>우리 집용 요청문 붙여 넣기</td><td>1분</td><td>냉장고에 붙일 가족 달력</td></tr><tr><td>3</td><td>선생님용 요청문 붙여 넣기</td><td>1분</td><td>학부모님께 나눠 드릴 학원 달력</td></tr><tr><td>4</td><td>날짜 확인하고 뽑기</td><td>5분</td><td>인쇄 전에 꼭 한 번</td></tr></table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 한 장을 먼저 만들어 보고 → 고칠 점을 말하고 → 마음에 들면 "다음"으로 나머지를 이어 가요. 처음부터 12장을 한꺼번에 시키면 글자가 깨지기 쉬워요.</p></div></div>
+<h2>1️⃣ 우리 집 달력: 사진과 일정이 들어간 12장</h2>
+<p>파는 달력에는 우리 집 일정이 없잖아요. 내 휴무, 아이 시험, 가족 여행이 처음부터 인쇄돼 있으면 냉장고 앞에서 한눈에 보여요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>챗GPT에서 <b>새 채팅</b>을 열어요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>입력창 왼쪽 <b>+</b> 버튼 → <b>사진</b>을 눌러 좋아하는 사진, 아이 사진, 가족사진을 2~4장 올려요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>아래 요청문을 붙여 넣고, 괄호 안의 예시를 우리 집 일정으로 바꿔요. 없는 줄은 지워도 돼요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">우리 집용 요청문 (챗GPT 입력창)</span>2027년 우리 집 달력을 만들 거야. 한 달에 한 장씩, 세로 A4 비율 이미지로 총 12장.
+
+[분위기] 첨부한 사진들의 분위기와 색감을 살려서 디자인해 줘. (달력 예시 사진을 같이 올렸다면: 이 달력의 배치와 글씨 느낌을 따라 줘)
+[위쪽 그림] 달마다 그 계절에 맞는 그림. 첨부한 사진 속 우리 가족(또는 반려동물)의 특징을 살려서.
+[달력 칸] 일요일 시작, 요일은 한글(일 월 화 수 목 금 토). 날짜 숫자는 크고 또렷하게. 일요일과 공휴일은 빨간색.
+[공휴일] 2027년 한국 공휴일을 정확히 넣어 줘.
+[우리 집 일정] 아래 일정을 해당 날짜 칸에 작은 글씨로 넣어 줘.
+- 내 근무/휴무: (예: 매주 화·목 휴무, 3월 13일 야간 근무)
+- 가족 여행: (예: 5월 1일~3일 제주)
+- 아이 일정: (예: 4월 20일~23일 중간고사, 7월 21일 여름방학 시작)
+- 생일·기념일: (예: 3월 21일 할머니 생신)
+
+한꺼번에 만들지 말고 1월부터 한 장씩 만들어 줘. 먼저 1월 한 장만 만들고, 내가 "다음"이라고 하면 같은 디자인으로 다음 달을 이어서 만들어 줘.</div>
+<div class="step"><div class="no">4</div><div class="bd"><p>1월이 나오면 날짜와 일정이 맞는지 보고, 괜찮으면 <b>다음</b>이라고만 보내요. 12월까지 반복해요.</p></div></div>
+<div class="callout info"><div class="ic">💬</div><div class="bd"><p><b>AI 티를 줄이는 방법:</b> 마음에 드는 달력 사진(문구점 달력, 핀터레스트에서 본 달력)을 한 장 같이 올리고 "이 달력 느낌으로"라고 하면 훨씬 자연스럽게 나와요.</p></div></div>
+<div class="say bad">❌ 달력 만들어 줘</div><div class="say good">✅ 첨부한 사진 분위기로, 일요일 시작, 한글 요일, 우리 집 일정을 넣어서 1월 한 장만 만들어 줘</div>
+<details><summary>고치고 싶을 때 바로 쓰는 문장 3개</summary><ul><li>"그림은 그대로 두고 날짜 칸만 더 크게 해 줘."</li><li>"3월 21일 칸에 '할머니 생신'을 추가해 줘. 나머지는 바꾸지 마."</li><li>"글씨체를 더 둥글고 굵게, 배경은 더 밝게 해 줘."</li></ul></details>
+<details><summary>안 될 때</summary><ul><li><b>한글이 깨져요:</b> "글자가 깨졌어. 요일과 일정 글자를 또렷한 한글로 다시 써 줘"라고 보내요. 일정 글자가 너무 많으면 한 칸에 6자 안쪽으로 줄여요.</li><li><b>달마다 디자인이 달라져요:</b> "1월과 똑같은 배치·글씨·색으로"를 붙여요. 1월 그림을 다시 올리고 "이 디자인 그대로"라고 해도 돼요.</li><li><b>오늘은 더 못 만든대요:</b> 무료 한도예요. 같은 채팅을 내일 다시 열고 "다음"이라고 하면 이어져요.</li></ul></details>
+<h2>2️⃣ 선생님·원장님 달력: 로고와 수업 일정까지</h2>
+<p>학원 달력은 한 번 붙여 두면 1년 내내 전화번호가 보이는 홍보물이에요. 로고, 브랜드 색, 수업 일정, 전화번호, 상담 QR 자리까지 한 장에 넣어요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>새 채팅을 열고 <b>+</b> 버튼으로 <b>학원 로고 파일</b>을 올려요. 따라 하고 싶은 달력 예시가 있으면 같이 올려요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>아래 요청문을 붙여 넣고 괄호 안을 우리 학원 정보로 바꿔요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">선생님용 요청문 (챗GPT 입력창)</span>2027년 우리 학원(교습소) 달력을 만들 거야. 학부모님께 나눠 드릴 용도고, 한 달에 한 장씩 세로 A4 비율 이미지로 총 12장.
+
+[로고] 첨부한 로고를 맨 위 왼쪽과 맨 아래에 넣어 줘. 로고 모양과 글자는 바꾸지 마.
+[색] 우리 브랜드 색은 (예: 남색 #1F3A6E, 포인트 노랑). 제목 줄과 주말 칸에 이 색을 써 줘.
+[달력 칸] 일요일 시작, 요일 한글, 날짜 숫자는 크고 또렷하게. 2027년 한국 공휴일은 빨간색으로 정확히.
+[수업 일정] 아래 일정을 해당 날짜 칸에 넣어 줘.
+- 정규 수업: (예: 월·수·금 초등부 4시, 화·목 중등부 6시)
+- 시험 대비: (예: 4월 12일~23일 중간고사 대비 특강)
+- 방학 특강·휴원일: (예: 7월 26일~8월 13일 여름 특강, 8월 2일~4일 휴원)
+- 상담 주간: (예: 3월 둘째 주 학부모 상담)
+[맨 아래 줄] 학원 이름, 전화번호 (예: 02-000-0000), 상담 QR이 들어갈 네모 빈칸 하나(가로세로 3cm 정도, 흰 바탕). QR 그림은 그리지 말고 빈칸만 둬.
+
+한꺼번에 만들지 말고 3월(새 학기)부터 한 장씩 만들어 줘. 먼저 3월 한 장만 만들고, 내가 "다음"이라고 하면 같은 디자인으로 이어서 만들어 줘.</div>
+<div class="step"><div class="no">3</div><div class="bd"><p>3월이 나오면 로고 모양, 전화번호 숫자, 수업 요일을 하나씩 확인해요. 틀린 곳은 "전화번호를 02-000-0000으로 정확히 다시 써 줘"처럼 한 가지씩 고쳐요.</p></div></div>
+<div class="step"><div class="no">4</div><div class="bd"><p>상담 QR은 그림 프로그램(미리캔버스, 캔바, 파워포인트)에서 빈칸 위에 진짜 QR 그림을 얹어요. QR은 네이버 'QR코드 만들기'에서 상담 신청 주소로 만들 수 있어요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p><b>QR은 AI에게 그리게 하지 마세요.</b> AI가 그린 QR은 모양만 비슷하고 찍히지 않아요. 빈칸만 받고 진짜 QR을 얹는 방법이 안전해요.</p></div></div>
+<details><summary>상황별 바로 쓰는 문장 3개</summary><ul><li>공부방·교습소: "학원 대신 '○○ 공부방'으로, 수업은 월~금 오후 3시~7시로 바꿔 줘."</li><li>어린이집·유치원: "수업 일정 대신 행사 일정(입학식, 소풍, 발표회, 방학)을 넣어 줘."</li><li>미용실·카페 사장님: "수업 일정 대신 정기 휴무일과 이벤트 날짜를 넣고, 아래에 예약 전화번호를 크게 넣어 줘."</li></ul></details>
+<h2>3️⃣ 인쇄 전에 꼭 확인하기</h2>
+<p>AI가 만든 달력은 예쁘지만 날짜를 틀릴 때가 있어요. 뽑기 전에 3분만 써요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>달마다 <b>1일이 무슨 요일인지</b> 휴대폰 달력과 맞춰 봐요. 2027년 1월 1일은 금요일이에요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p><b>마지막 날짜</b>를 봐요. 2월은 28일까지예요(2027년은 윤년이 아니에요).</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p><b>공휴일</b>을 휴대폰 달력과 대조해요. 설날·추석 연휴와 대체공휴일이 자주 빠져요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">틀린 곳을 스스로 찾게 하는 문장</span>방금 만든 달력 이미지의 날짜와 요일을 2027년 실제 달력과 하나씩 대조해서, 틀린 칸이 있으면 목록으로 알려 주고 고친 이미지를 다시 만들어 줘.</div>
+<div class="step"><div class="no">4</div><div class="bd"><p>이미지를 길게 눌러(컴퓨터는 오른쪽 클릭) 저장하고, A4로 인쇄해요. 집에 프린터가 없으면 편의점·무인 인쇄소 앱에 올려서 뽑을 수 있어요.</p></div></div>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>더 또렷하게 뽑고 싶다면:</b> "인쇄용으로 가장 높은 해상도로 만들어 줘"를 붙이고, 인쇄할 때 '용지에 맞춤'을 고르세요. 두꺼운 종이(180g 안팎)에 뽑으면 벽에 붙였을 때 덜 말려요.</p></div></div>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>세상에 하나뿐인 2027년 달력 12장</b>이 생긴 거예요. 한 장 뽑아서 냉장고에 먼저 붙여 보세요. 다음에는 같은 방법으로 시간표나 식단표도 만들어 볼 수 있어요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>챗GPT 무료 계정의 하루 그림 장수는 때에 따라 달라져요. AI가 만든 날짜·공휴일·전화번호는 틀릴 수 있으니 인쇄 전에 꼭 대조하세요. 가족사진을 올리기 꺼려지면 사진 없이 "따뜻한 수채화 느낌"처럼 글로만 분위기를 적어도 돼요. AI KOREA는 OpenAI 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 여러 방 합쳐 <b>총 1만 명</b>이 함께해요</span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">총 1만 명 AI 정보방 입장하기 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
