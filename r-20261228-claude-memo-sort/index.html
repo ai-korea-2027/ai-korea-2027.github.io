@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>클로드 메모 정리 프롬프트 · AI KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 밝고 친절한 자료 페이지 틀 (2026-12-12~). 노션 정리 글 느낌: 흰 바탕, 파스텔 콜아웃, 귀여운 대표 이미지. */
+  :root { --bg:#FFFCF7; --text:#2B2340; --sub:#6E6880; --line:#EFE8DC;
+          --coral:#D97757; --coral-soft:#FFF1EA; --mint-soft:#E8F8F1; --mint:#1FA97F;
+          --yellow-soft:#FFF7DB; --violet-soft:#F1EDFF; --violet:#6B5BD6; --red-soft:#FFEDEE; --red:#E5484D;
+          --code:#F6F3EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; padding:20px 20px 70px; }
+  .hero { width:100%; border-radius:22px; display:block; margin:6px 0 18px; border:1px solid var(--line); }
+  .chip { display:inline-block; border:2px solid var(--coral); color:var(--coral); border-radius:999px; padding:3px 12px; font-weight:800; font-size:12px; letter-spacing:.04em; background:#fff; }
+  h1 { font-size:29px; line-height:1.32; font-weight:900; margin:12px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .pin { font-weight:700; font-size:16px; line-height:1.6; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:15px; line-height:1.7; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 22px; }
+  .meta span { background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px; color:var(--sub); }
+  h2 { font-size:22px; font-weight:900; margin:40px 0 10px; letter-spacing:-.02em; line-height:1.35; }
+  h3 { font-size:17px; font-weight:800; margin:22px 0 8px; }
+  p, li { font-size:15.5px; line-height:1.75; }
+  p { margin:8px 0; }
+  ol, ul { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  b { font-weight:800; }
+  code { background:var(--code); color:#C2410C; border-radius:5px; padding:1px 6px; font-size:.92em; font-family:ui-monospace, Consolas, monospace; }
+  .callout { display:flex; gap:12px; border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .callout .ic { font-size:20px; line-height:1.5; }
+  .callout .bd { flex:1; }
+  .callout .bd > :first-child { margin-top:0; }
+  .callout .bd > :last-child { margin-bottom:0; }
+  .callout .tt { font-weight:800; margin:0 0 6px; }
+  .ok { background:var(--coral-soft); }
+  .tip { background:var(--yellow-soft); }
+  .info { background:var(--violet-soft); }
+  .warn { background:var(--red-soft); }
+  .good { background:var(--mint-soft); }
+  .copy { position:relative; background:var(--code); border:1px solid var(--line); border-radius:14px; padding:16px 16px 16px; margin:10px 0 8px;
+          font-family:ui-monospace, Consolas, monospace; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .copy .lbl { display:block; font-family:Pretendard, sans-serif; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px; }
+  .copy button { position:absolute; top:10px; right:10px; background:var(--coral); color:#fff; border:0; border-radius:9px; padding:6px 12px;
+          font-weight:800; font-family:Pretendard, sans-serif; font-size:13px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; background:#fff; border-radius:12px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:10px 10px; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#FBF6EE; font-weight:800; color:var(--sub); font-size:13px; }
+  .step { display:flex; gap:12px; margin:14px 0; }
+  .step .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step .bd { flex:1; }
+  .step .bd > :first-child { margin-top:0; }
+  .say { border-radius:12px; padding:10px 14px; margin:6px 0; font-size:15px; line-height:1.6; }
+  .say.bad { background:var(--red-soft); }
+  .say.good { background:var(--mint-soft); }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:700; font-size:15px; }
+  details[open] summary { margin-bottom:6px; }
+  hr { border:0; border-top:1px dashed var(--line); margin:34px 0; }
+  .cta { display:block; text-align:center; margin:36px 0 8px; background:#FEE500; color:#191919; font-weight:900; text-decoration:none; padding:17px; border-radius:16px; font-size:17px; }
+  .cta-sub { text-align:center; color:var(--sub); font-size:13px; margin:0; }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:28px; }
+  /* fixed bottom banner (2026-12-19) */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,252,247,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:13.5px; font-weight:800; color:var(--text); line-height:1.3; }
+  .dock .lbl b { color:var(--coral); }
+  .dock .go { flex-shrink:0; background:var(--coral); color:#fff; font-weight:900; font-size:14px; text-decoration:none; border-radius:999px; padding:11px 16px; box-shadow:0 4px 0 #B85E40; white-space:nowrap; }
+  main { padding-bottom:110px; }
+
+  /* room box + big dock (2026-12-27) */
+  .room { background:#FFE14A; border:2px solid #F5C400; border-radius:20px; padding:20px 20px 22px; margin:18px 0 24px; word-break:keep-all; color:#2B2340; }
+  .room p, .room li { color:#1F1A2E; font-weight:700; }
+  .room .t { font-size:20px; font-weight:900; line-height:1.4; margin:0 0 4px; letter-spacing:-.02em; }
+  .room p.s { font-size:16px; font-weight:900; color:#C2320F; margin:0 0 14px; }
+  .room p { font-size:15.5px; line-height:1.7; margin:0 0 12px; }
+  .room ul { list-style:none; padding:0; margin:0 0 14px; }
+  .room li { font-size:15.5px; line-height:1.6; margin:7px 0; }
+  .room .join { display:block; text-align:center; background:#1F1A2E; color:#FFE14A; font-weight:900; font-size:17px; text-decoration:none; padding:16px; border-radius:14px; }
+  .below { background:#fff; color:#1F1A2E; border:2px dashed #1F1A2E; border-radius:16px; text-align:center; font-size:18px; font-weight:900; line-height:1.5; padding:14px 16px; margin:0 0 26px; word-break:keep-all; }
+  .below span { display:block; font-size:14.5px; font-weight:700; color:#5B5568; }
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#E02424; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:2px solid #B91C1C; box-shadow:0 -6px 20px rgba(43,35,64,.07); }
+  .dock .in { max-width:720px; margin:0 auto; display:flex; flex-direction:column-reverse; align-items:stretch; gap:10px; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .dock .lbl { font-size:15px; font-weight:800; color:#fff; line-height:1.3; text-align:center; }
+  .dock .lbl b { color:#FFE14A; }
+  .dock .go { background:#111; color:#fff; font-weight:900; font-size:17.5px; text-align:center; text-decoration:none; border-radius:16px; padding:17px 16px; box-shadow:0 4px 0 #7F1212; white-space:nowrap; }
+  main { padding-bottom:170px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.png" alt="">
+  <span class="chip">CLAUDE TIP</span>
+  <h1>쌓인 메모 수백 개<br><em>클로드가 폴더로</em> 정리</h1>
+  <section class="room" id="room">
+    <p class="t">📌 AI 인사이트 공유방 모집</p>
+    <p class="s">🚨 AI, 한 달만 손 놓아도 뒤처집니다</p>
+    <p>어제 나온 기능이 오늘은 구버전이 되고, 남들은 벌써 AI로 일을 자동으로 돌리고 있습니다. 근데 막상 해보려면 뭐부터 해야 할지, 어떻게 세팅하는지 막막하죠.</p>
+    <ul><li>⚡ 새로 나온 AI 소식을 빠르게 정리해 드리고</li><li>⚡ 혼자선 어려운 AI 자동화를 따라 하기 쉽게 알려드리고</li><li>⚡ 막히는 건 바로 물어보고 해결합니다</li></ul>
+    <p>AI를 내 일에 적용해보고 싶은 사람이라면 누구나 환영합니다.</p>
+    <a class="join" href="https://open.kakao.com/o/p17FIa2i">💬 총 1만 명 AI 공유방 들어가기</a>
+  </section>
+  <p class="below">👇 자료는 바로 아래에 있어요</p>
+  <p class="pin">📌 프롬프트 하나로 메모를 읽고, 폴더를 만들고, 옮기는 것까지 맡겨요.</p>
+  <p class="intro">맥에서 클로드가 직접 정리하는 법 → 어느 폰이든 되는 분류표 받기 → 다시 안 쌓이게 하는 기준 순서로 정리했어요. 복사 버튼 누르고 그대로 붙여 넣으면 돼요.</p>
+  <div class="meta"><span>2026-12-26 기준</span><span>클로드 앱 필요</span><span>10분</span><span>지우지 않고 옮기기만</span></div>
+
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li><b>어디서:</b> 영상처럼 클로드가 메모 앱을 직접 정리하는 건 <b>맥(Mac) + 클로드 데스크톱 앱</b>에서 해요. 아이폰 메모는 아이클라우드로 맥과 이어져 있어서, 맥에서 정리하면 폰에도 그대로 바뀌어요.</li><li><b>맥이 없어도 돼요:</b> 삼성 노트·갤럭시·윈도우를 쓰면 아래 2️⃣ 방법(목록을 붙여 넣고 분류표 받기)으로 하면 돼요.</li><li><b>안전하게:</b> 프롬프트에 '지우지 마, 옮기기만 해'가 들어 있어요. 그래도 처음엔 메모 10개쯤으로 먼저 해 보세요.</li></ol></div></div>
+<h2>⚡ 읽기 전에 바로 해 보기</h2>
+<p>클로드에 아래 글을 그대로 붙여 넣어요. 클로드가 먼저 계획(폴더 이름)을 보여 주고, 내가 '좋아'라고 해야 움직여요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 대화창에 붙여 넣기</span>내 메모 앱에 쌓인 메모를 전부 정리해 줘.
+
+순서는 꼭 이렇게 해 줘.
+1. 먼저 메모를 전부 읽어. 아직 아무것도 옮기지 마.
+2. 내용을 보고 폴더 이름을 10~15개 제안해 줘. 폴더마다 어떤 메모가 몇 개쯤 들어가는지 표로 보여 줘.
+3. 내가 "좋아"라고 하면 그때 폴더를 만들고 메모를 하나씩 옮겨.
+4. 다 끝나면 폴더별 메모 개수와 전체 합계를 알려 줘. 처음 개수와 같은지도 확인해 줘.
+
+규칙
+- 메모는 하나도 지우지 마. 내용도 고치지 마. 옮기기만 해.
+- 어디에 넣을지 애매한 메모는 "나중에 보기" 폴더에 모아 줘.
+- 이미 있는 폴더는 그대로 두고, 그 안의 메모는 건드리지 마.
+- 폴더 이름은 짧은 한국어로 지어 줘.</div>
+<h2>📋 한 장 요약</h2>
+<table><tr><th>순서</th><th>클로드가 하는 일</th><th>내가 하는 일</th></tr><tr><td>1</td><td>메모를 전부 읽어요</td><td>기다리기</td></tr><tr><td>2</td><td>폴더 이름을 제안해요 (영상에서는 메모 372개에 폴더 14개)</td><td>보고 '좋아' 또는 '○○ 폴더는 빼 줘'</td></tr><tr><td>3</td><td>폴더를 만들고 메모를 하나씩 옮겨요</td><td>기다리기</td></tr><tr><td>4</td><td>폴더별 개수와 합계를 알려 줘요</td><td>처음 개수와 같은지 보기</td></tr></table>
+<div class="callout tip"><div class="ic">💡</div><div class="bd"><p><b>추천 순서:</b> 맥이 있으면 1️⃣, 없으면 2️⃣. 정리가 끝나면 3️⃣으로 다시 안 쌓이게 해요.</p></div></div>
+<h2>1️⃣ 맥에서: 클로드가 메모 앱을 직접 정리</h2>
+<p>메모는 '일단 적어 두자' 하고 쌓이기만 하죠. 수백 개를 손으로 옮기려면 주말이 다 가요. 이 방법은 클로드가 메모 앱을 직접 열어서 대신 옮겨 줘요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>맥에 <b>클로드 데스크톱 앱</b>을 깔고 로그인해요(claude.ai/download). 웹 브라우저 클로드는 내 메모 앱을 만질 수 없어요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>클로드 앱의 <b>설정</b>에서 내 맥의 앱을 쓸 수 있게 해 주는 메뉴를 찾아요. 버전에 따라 '확장 프로그램(Extensions)'이나 '커넥터', '컴퓨터 사용' 같은 이름이에요. 거기서 <b>메모(Apple Notes)</b>를 켜요.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p>맥이 '클로드가 메모를 제어하려고 합니다'라고 물으면 <b>허용</b>을 눌러요. 이걸 눌러야 클로드가 메모를 읽고 옮길 수 있어요.</p></div></div>
+<div class="step"><div class="no">4</div><div class="bd"><p>위 '바로 해 보기' 프롬프트를 붙여 넣어요. 클로드가 폴더 계획을 보여 주면 읽어 보고 <code>좋아</code>라고 답해요.</p></div></div>
+<div class="step"><div class="no">5</div><div class="bd"><p>끝나면 메모 앱 왼쪽 폴더 목록을 봐요. 폴더 옆 숫자를 다 더한 값이 처음 메모 개수와 같으면 성공이에요.</p></div></div>
+<div class="say bad">❌ 메모 정리해 줘</div><div class="say good">✅ 메모 전부 읽고 폴더 계획부터 보여 줘. 지우지 말고 옮기기만 해</div>
+<details><summary>안 될 때</summary><p><b>메모 메뉴가 안 보여요:</b> 클로드 앱을 최신 버전으로 올린 뒤 설정을 다시 봐요. 요금제나 버전에 따라 이 기능이 없을 수 있어요. 그럴 땐 2️⃣ 방법으로 하면 돼요.</p><p><b>허용 창을 놓쳤어요:</b> 맥 시스템 설정 → 개인정보 보호 및 보안 → 자동화에서 클로드 아래 '메모'를 켜요.</p><p><b>중간에 멈췄어요:</b> <code>이어서 해 줘. 이미 옮긴 메모는 건드리지 마</code>라고 말해요.</p></details>
+<details><summary>상황별 바로 쓰는 문장 3개</summary><p><code>'여행'이랑 '맛집' 폴더는 하나로 합쳐 줘</code></p><p><code>업무 메모는 거래처별로 폴더를 더 나눠 줘</code></p><p><code>2025년 이전 메모는 '옛날 메모' 폴더에 모아 줘</code></p></details>
+<h2>2️⃣ 어느 폰이든: 목록을 붙여 넣고 분류표 받기</h2>
+<p>맥이 없거나 삼성 노트를 써도 괜찮아요. 클로드가 직접 옮기지는 못하지만, 어떤 폴더를 만들고 무엇을 어디에 넣을지 정해 줘요. 사실 그걸 정하는 게 제일 오래 걸리는 일이에요.</p>
+<div class="step"><div class="no">1</div><div class="bd"><p>메모 앱에서 메모 제목(첫 줄)이 보이는 목록 화면을 캡처해요. 여러 장이어도 돼요. 글로 복사할 수 있으면 복사해도 돼요.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p>클로드 앱(폰도 됨)에 캡처를 올리거나 목록을 붙이고, 아래 글을 같이 보내요.</p></div></div>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 대화창에 붙여 넣기</span>아래는 내 메모 앱에 있는 메모 제목(또는 첫 줄) 목록이야.
+이 메모들을 정리할 폴더 10~15개를 제안해 줘.
+
+- 폴더 이름은 짧은 한국어로.
+- 표로 보여 줘: 폴더 이름 | 들어갈 메모 제목들 | 개수
+- 애매한 메모는 "나중에 보기"에 넣어 줘.
+- 빠진 메모가 없는지 마지막에 합계를 세어 줘.
+- 지워도 될 것 같은 메모는 지우지 말고 "정리 후보"로 따로 표시만 해 줘.
+
+[여기에 메모 목록 붙여 넣기]</div>
+<div class="step"><div class="no">3</div><div class="bd"><p>클로드가 준 표대로 메모 앱에서 폴더를 만들어요. 아이폰은 폴더 목록 왼쪽 아래 폴더 아이콘, 삼성 노트는 왼쪽 위 메뉴 → 폴더 관리예요.</p></div></div>
+<div class="step"><div class="no">4</div><div class="bd"><p>메모 목록에서 여러 개를 한꺼번에 골라 옮겨요. 아이폰은 오른쪽 위 ⋯ → 메모 선택 → 이동, 삼성 노트는 메모를 길게 누른 뒤 여러 개 선택 → 이동이에요.</p></div></div>
+<div class="callout info"><div class="ic">ℹ️</div><div class="bd"><p>캡처에 주민번호·비밀번호·계좌 같은 메모가 보이면 그 부분은 가리고 올리세요.</p></div></div>
+<h2>3️⃣ 다시 안 쌓이게: 폴더 기준 한 장</h2>
+<p>정리해도 한 달 뒤면 또 쌓여요. 폴더마다 '이런 메모는 여기' 기준을 받아서 메모 맨 위에 고정해 두면 새 메모를 바로 넣을 수 있어요.</p>
+<div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">정리가 끝난 대화에 이어서 붙여 넣기</span>앞으로 새 메모가 생기면 어느 폴더에 넣을지 바로 정할 수 있게,
+방금 만든 폴더마다 "이런 메모는 여기" 기준을 한 줄씩 써 줘.
+폰 메모 맨 위에 고정해 둘 수 있게 10줄 안으로 짧게.</div>
+<div class="callout good"><div class="ic">🎉</div><div class="bd"><p>여기까지 하면 <b>수백 개 메모가 폴더 열몇 개로 정리된 메모 앱</b>이 생겨요. 찾던 메모가 바로 나오는지 하나만 검색해 보세요.</p></div></div>
+<div class="callout warn"><div class="ic">⚠️</div><div class="bd"><p>메모 372개·폴더 14개는 원본 영상에 나온 예시예요. 메모 수와 내용에 따라 폴더 수와 걸리는 시간은 달라져요. 메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요. AI KOREA는 앤트로픽·애플·삼성 공식 계정이 아니에요.</p></div></div>
+
+  <!-- 쓸 수 있는 조각 (자세한 예시는 kit_site/r-20261212-quant-loop/index.html):
+  <div class="callout ok"><div class="ic">✅</div><div class="bd"><p class="tt">시작하기 전에 세 가지만</p><ol><li>…</li></ol></div></div>
+  <div class="callout tip"><div class="ic">💡</div><div class="bd"><p>…</p></div></div>    (info=💬 보라, warn=⚠️ 빨강, good=🎉 민트)
+  <h2>⚡ 바로 해 보기</h2>  <h2>1️⃣ 이름: 한 줄 이득</h2>
+  <div class="step"><div class="no">1</div><div class="bd"><p><b>무엇을</b> 해요. 왜 하는지 한 문장.</p><p>어떻게: …하면 돼요.</p></div></div>
+  <div class="copy"><button onclick="cp(this)">복사</button><span class="lbl">클로드 코드에 붙여 넣기</span>복사할 내용</div>
+  <div class="say bad">❌ …</div><div class="say good">✅ …</div>
+  <details><summary>자세히: …</summary><p>…</p></details>
+  <table><tr><th>…</th></tr><tr><td>…</td></tr></table>
+  -->
+
+  <a class="cta" href="https://open.kakao.com/o/p17FIa2i">💬 AI 인사이트 공유방 들어가기</a>
+  <p class="cta-sub">막히는 부분은 공유방에 물어보세요. 같이 해결해 드려요.</p>
+  <footer>@ai_korea_2027 · 매일 새 AI 활용법</footer>
+</main>
+<nav class="dock" aria-label="AI 정보방"><div class="in">
+  <span class="lbl">📌 여러 방 합쳐 <b>총 1만 명</b>이 함께해요</span>
+  <a class="go" href="https://open.kakao.com/o/p17FIa2i">총 1만 명 AI 정보방 입장하기 →</a>
+</div></nav>
+<script>
+function cp(b){const box=b.parentElement.cloneNode(true);box.querySelectorAll('button,.lbl').forEach(e=>e.remove());navigator.clipboard.writeText(box.innerText.trim());b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500);}
+</script>
+</body>
+</html>
